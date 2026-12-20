@@ -36,21 +36,21 @@ p{margin:0;text-wrap:pretty}
 .foot .logo-mark{height:72px}
 @media (max-width:700px){.logo-mark{height:48px}}
 .nav{display:flex;align-items:center;gap:28px}
-.nav a{text-decoration:none;color:var(--ink);font-size:16px}
+.nav a{text-decoration:none;color:var(--ink);font-size:16px;white-space:nowrap}
 .nav a[aria-current=page]{color:var(--soft);text-decoration:underline;text-underline-offset:6px}
 .nav .btn{color:var(--on-accent);min-height:44px;padding:0 22px}
 .nav .btn:hover{color:var(--on-accent)}
 .menu{display:none;background:none;border:0;color:var(--ink);font:16px var(--sans);min-height:44px;padding:0 4px;cursor:pointer}
-@media(max-width:860px){.menu{display:block}.nav{display:none;position:absolute;left:0;right:0;top:72px;background:var(--bg);flex-direction:column;align-items:flex-start;gap:4px;padding:12px 24px 24px;border-bottom:1px solid var(--line)}
+@media(max-width:1100px){.menu{display:block}.nav{display:none;position:absolute;left:0;right:0;top:72px;background:var(--bg);flex-direction:column;align-items:flex-start;gap:4px;padding:12px 24px 24px;border-bottom:1px solid var(--line)}
   .nav.open{display:flex}.nav a{padding:10px 0;width:100%}.nav .btn{width:auto;margin-top:8px}}
 
 /* Page hero (inner pages) */
-.phero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:64px 0 88px}
+.phero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-block:64px 88px}
 .phero img{width:100%;aspect-ratio:4/5;object-fit:cover}
-@media(max-width:820px){.phero{grid-template-columns:1fr;gap:32px;padding:40px 0 64px}.phero img{aspect-ratio:4/3}}
+@media(max-width:820px){.phero{grid-template-columns:1fr;gap:32px;padding-block:40px 64px}.phero img{aspect-ratio:4/3}}
 
 /* Cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .card{background:var(--panel);display:flex;flex-direction:column}
 .card img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .card .in{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -143,12 +143,12 @@ legend{font-size:15px;color:var(--soft);margin-bottom:8px;width:100%}
 @media(max-width:820px){.news .wrap{grid-template-columns:1fr;gap:28px}}
 
 /* Layout pieces for the section types */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100svh - 72px);max-height:900px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100svh - 72px),880px)}
 .hero .txt{display:flex;flex-direction:column;justify-content:center;padding:56px clamp(24px,5vw,72px) 56px max(24px,calc((100vw - 1200px)/2 + 24px))}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;contain:size}
 .hero.flip .txt{order:2;padding:56px max(24px,calc((100vw - 1200px)/2 + 24px)) 56px clamp(24px,5vw,72px)}
 .hero .lede{margin-top:22px}
-.stats{display:flex;gap:28px 40px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:28px 32px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
 .stats b{display:block;font:400 calc(28px*var(--hscale)) var(--serif);color:var(--accent);line-height:1.2}.stats span{font-size:15px;color:var(--soft)}
 .ic{width:28px;height:28px;fill:none;stroke:var(--soft);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:10px}
 .bg-dark .ic{stroke:#E3D8C8}
@@ -171,3 +171,7 @@ legend{font-size:15px;color:var(--soft);margin-bottom:8px;width:100%}
 @media(max-width:820px){.clgrid{grid-template-columns:1fr}.clgrid>img{max-width:420px}}
 img{border-radius:var(--img-r)}
 .hero>img{border-radius:0}
+
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats a{overflow-wrap:anywhere}}
