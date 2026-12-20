@@ -5,13 +5,43 @@
 {%- set hf = hf or fonts.heading[0] -%}{%- set bf = bf or fonts.body[0] -%}
 {%- from "sections.njk" import render -%}
 <!DOCTYPE html>
-<html lang="en"{% if s.default_theme == "Light" %} data-site-default="light"{% elif s.default_theme == "Dark" %} data-site-default="dark"{% endif %}>
+<html lang="en-CA"{% if s.default_theme == "Light" %} data-site-default="light"{% elif s.default_theme == "Dark" %} data-site-default="dark"{% endif %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ pg.title }}</title>
-<meta name="claude:search" content="Website for Tonye Felix Beauty, a bridal and event makeup artist in Edmonton. Visitors browse services and prices, see recent work, read reviews, book appointments, join the mailing list and send a bridal enquiry. Soft beige pages with chocolate brown accents and an editorial serif.">
 <meta name="description" content="{{ pg.description }}">
+{%- set pageUrl = site.url + "/" + ("" if page.outputPath.split('/').pop() == "index.html" else page.outputPath.split('/').pop()) -%}
+<link rel="canonical" href="{{ pageUrl }}">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ pg.title }}">
+<meta property="og:description" content="{{ pg.description }}">
+<meta property="og:url" content="{{ pageUrl }}">
+<meta property="og:image" content="{{ site.url }}/images/hero.jpg">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  "@id": "{{ site.url }}/#business",
+  "name": {{ site.name | dump | safe }},
+  "description": {{ site.tagline | dump | safe }},
+  "url": "{{ site.url }}/",
+  "image": "{{ site.url }}/images/hero.jpg",
+  "logo": "{{ site.url }}/images/favicon.svg",
+  "telephone": {{ site.phone | dump | safe }},
+  "email": {{ site.email | dump | safe }},
+  "priceRange": "$$",
+  "address": {"@type": "PostalAddress", "addressLocality": "Edmonton", "addressRegion": "AB", "addressCountry": "CA"},
+  "areaServed": [{"@type": "City", "name": "Edmonton"}, {"@type": "AdministrativeArea", "name": "Alberta"}],
+  "founder": {"@type": "Person", "name": "Sotonye (Soti) Stephanie Oruambo", "jobTitle": "Makeup artist"},
+  "knowsAbout": ["Bridal makeup", "Traditional wedding makeup", "Event makeup", "Makeup for deeper skin tones", "Makeup classes"],
+  "sameAs": [{{ site.instagram | dump | safe }}, {{ site.tiktok | dump | safe }}]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ hf.name | fontParam }}{% if hf.spec %}:{{ hf.spec }}{% endif %}{% if bf.name != hf.name %}&family={{ bf.name | fontParam }}:{{ bf.spec }}{% endif %}&display=swap">
 <style>

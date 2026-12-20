@@ -213,7 +213,8 @@
      "label": "Name, contact, menu & newsletter",
      "file": "src/_data/site.json",
      "fields": [
-      {
+      {"label": "Website address (used by Google). Change to https://tonyefelixbeauty.ca once your domain is connected", "name": "url", "widget": "string"},
+{
        "name": "name",
        "label": "Business name",
        "widget": "string"
