@@ -25,10 +25,22 @@
         const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
         ok = r.ok;
       } catch (err) {}
+      const kind = f.getAttribute('name'), thanks = f.parentElement.querySelector('.thanks');
+      if (ok && kind === 'bridal-enquiry' && thanks) {
+        const first = (f.elements.name.value || '').trim().split(/\s+/)[0];
+        const d = f.elements['wedding-date'].value;
+        if (first) thanks.querySelector('[data-fill=name]').textContent = first;
+        if (d) thanks.querySelector('[data-fill=date]').textContent = new Date(d + 'T12:00').toLocaleDateString('en-CA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        else thanks.querySelector('[data-show=date]').hidden = true;
+        f.hidden = true; thanks.hidden = false;
+        thanks.scrollIntoView({ behavior: 'smooth', block: 'center' }); thanks.focus({ preventScroll: true });
+        return;
+      }
       msg.style.display = 'block';
+      const first = f.elements.name ? (f.elements.name.value || '').trim().split(/\s+/)[0] : '';
       msg.textContent = ok
-        ? (f.getAttribute('name') === 'newsletter' ? "You're on the list! Look out for the next monthly email." : "Thank you! Your enquiry has been received. We'll be in touch soon.")
-        : (f.getAttribute('name') === 'newsletter' ? 'This is a preview, so nobody was subscribed. Once the site is live, sign-ups will go to your mailing list.' : 'This is a preview, so nothing was sent. Once the site is live, this form will send to tonyefelixbeauty@gmail.com.');
+        ? (kind === 'newsletter' ? "You're on the list! Look out for the next monthly email." : 'Thank you' + (first ? ', ' + first : '') + '! Your message has been received. You\'ll hear back by email soon.')
+        : 'Sorry, something went wrong and your ' + (kind === 'newsletter' ? 'sign-up' : 'message') + ' wasn\'t sent. Please try again, or email tonyefelixbeauty@gmail.com.';
       if (ok) f.reset();
       go.disabled = false;
     });

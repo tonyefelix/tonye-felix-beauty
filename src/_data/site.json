@@ -46,5 +46,22 @@
     "button": "Subscribe"
   },
   "footer_note": "© 2026 Tonye Felix Beauty · Edmonton, Alberta",
-  "logo_image": "/images/logo.png"
+  "logo_image": "/images/logo.png",
+  "enquiry_thanks": {
+    "text": "Your enquiry is in. I'll personally review your details and get back to you by email.",
+    "steps": [
+      {
+        "title": "I review your day",
+        "text": "Your date, services, bridal party and getting-ready location."
+      },
+      {
+        "title": "You receive your proposal",
+        "text": "A personalized proposal by email with your services, total and deposit."
+      },
+      {
+        "title": "Secure your date",
+        "text": "Sign your agreement and pay your deposit. Your date is reserved once it arrives."
+      }
+    ]
+  }
 }

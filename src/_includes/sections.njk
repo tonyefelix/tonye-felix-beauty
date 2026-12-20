@@ -137,7 +137,15 @@
 <label class="full">Anything else? <textarea name="message" id="b-message" placeholder="Your vision, outfits, inspiration, questions"></textarea></label>
 <div class="full" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap"><button class="btn" type="submit">Send enquiry</button><span class="note">Prefer email? <a href="mailto:{{ site.email }}">{{ site.email }}</a></span></div>
 <p class="sent" role="status"></p>
-</form></div></section>
+</form>
+<div class="thanks" tabindex="-1" hidden>
+<p class="kicker">Enquiry received</p>
+<h2>Thank you, <em data-fill="name">lovely</em></h2>
+<p class="lede">{{ site.enquiry_thanks.text | md | safe }}</p>
+<p class="tdate" data-show="date">Your date: <b data-fill="date"></b></p>
+<ol class="tsteps">{% for st in site.enquiry_thanks.steps %}<li><b>{{ st.title }}</b><span>{{ st.text | md | safe }}</span></li>{% endfor %}</ol>
+<div class="btns"><a class="btn" href="{{ site.instagram }}">See recent work on Instagram</a><a class="btn ghost" href="index.html">Back to home</a></div>
+</div></div></section>
 
 {%- elif sec.type == "contact_form" %}
 <section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap" style="max-width:880px">

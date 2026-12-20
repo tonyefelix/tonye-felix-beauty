@@ -215,6 +215,7 @@
      "fields": [
       {"label": "Website address (used by Google). Change to https://tonyefelixbeauty.ca once your domain is connected", "name": "url", "widget": "string"},
 {"label": "Logo (PNG with a clear background; it is shown in your text colour so it works in light and dark mode)", "name": "logo_image", "widget": "image"},
+{"label": "Bridal enquiry thank-you (what brides see after sending the form)", "name": "enquiry_thanks", "widget": "object", "fields": [{"label": "Message", "name": "text", "widget": "text"}, {"label": "Next steps", "name": "steps", "widget": "list", "fields": [{"label": "Step", "name": "title", "widget": "string"}, {"label": "Detail", "name": "text", "widget": "string"}]}]},
 {
        "name": "name",
        "label": "Business name",
