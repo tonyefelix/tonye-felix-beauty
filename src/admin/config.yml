@@ -214,6 +214,7 @@
      "file": "src/_data/site.json",
      "fields": [
       {"label": "Website address (used by Google). Change to https://tonyefelixbeauty.ca once your domain is connected", "name": "url", "widget": "string"},
+{"label": "Logo (PNG with a clear background; it is shown in your text colour so it works in light and dark mode)", "name": "logo_image", "widget": "image"},
 {
        "name": "name",
        "label": "Business name",

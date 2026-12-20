@@ -32,6 +32,9 @@ p{margin:0;text-wrap:pretty}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
 .logo{font-family:var(--serif);font-size:27px;line-height:.9;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
 .logo em{display:block;padding-left:28px}
+.logo{display:block}.logo-mark{display:block;height:58px;aspect-ratio:558/320;background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.foot .logo-mark{height:72px}
+@media (max-width:700px){.logo-mark{height:48px}}
 .nav{display:flex;align-items:center;gap:28px}
 .nav a{text-decoration:none;color:var(--ink);font-size:16px}
 .nav a[aria-current=page]{color:var(--soft);text-decoration:underline;text-underline-offset:6px}

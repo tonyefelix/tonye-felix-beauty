@@ -31,7 +31,7 @@
   "description": {{ site.tagline | dump | safe }},
   "url": "{{ site.url }}/",
   "image": "{{ site.url }}/images/hero.jpg",
-  "logo": "{{ site.url }}/images/favicon.svg",
+  "logo": "{{ site.url }}/{{ site.logo_image | img }}",
   "telephone": {{ site.phone | dump | safe }},
   "email": {{ site.email | dump | safe }},
   "priceRange": "$$",
@@ -59,7 +59,7 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="index.html" aria-label="{{ site.name }} home">{{ site.logo_line1 }} <em>{{ site.logo_line2 }}</em></a>
+<a class="logo" href="index.html" aria-label="{{ site.name }} home"><span class="logo-mark" style="--logo:url(/{{ site.logo_image | img }})" aria-hidden="true"></span></a>
 <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav" aria-label="Main">
 {%- for n in site.nav %}<a href="{{ n.link | link(site) }}"{% if n.link == page.outputPath.split('/').pop() %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor -%}
@@ -85,7 +85,7 @@
 {% endif %}
 <footer class="foot"><div class="wrap">
 <div class="fgrid">
-<div><a class="logo" href="index.html">{{ site.logo_line1 }} <em>{{ site.logo_line2 }}</em></a><p style="margin-top:18px;max-width:34ch">{{ site.tagline }}</p></div>
+<div><a class="logo" href="index.html" aria-label="{{ site.name }} home"><span class="logo-mark" style="--logo:url(/{{ site.logo_image | img }})" aria-hidden="true"></span></a><p style="margin-top:18px;max-width:34ch">{{ site.tagline }}</p></div>
 <div><h3>Explore</h3><ul>{% for n in site.nav %}{% if not loop.first %}<li><a href="{{ n.link | link(site) }}">{{ n.label }}</a></li>{% endif %}{% endfor %}</ul></div>
 <div><h3>Book</h3><ul><li><a href="{{ site.booking_link }}">Book an appointment</a></li><li><a href="bridal.html#enquire">Bridal enquiry</a></li><li><a href="contact.html">Contact</a></li></ul></div>
 <div><h3>Follow</h3><ul><li><a href="{{ site.instagram }}">Instagram</a></li><li><a href="{{ site.tiktok }}">TikTok</a></li><li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li></ul></div>
