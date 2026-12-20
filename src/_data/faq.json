@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "question": "How much does a makeup service cost?",
+      "answer": "Makeup services start at $130. Bridal makeup is $350, and a bridal trial is $150. See every service and price on the [services page](services.html)."
+    },
+    {
+      "question": "Do you offer bridal makeup and trials?",
+      "answer": "Yes. Full bridal makeup is available, with an optional trial before the wedding day. Brides start with a [bridal enquiry](bridal.html#enquire) and receive a personalized proposal."
+    },
+    {
+      "question": "How do deposits work?",
+      "answer": "Every booking is secured with a non-refundable deposit that goes toward your total. Brides pay 30% of their bridal services, and bridal party members, moms and event clients pay $20 each."
+    },
+    {
+      "question": "Do you travel?",
+      "answer": "Yes. Home service is available throughout Edmonton, and travel is available for out-of-province weddings and events. Home service includes a travel fee, confirmed once your location is known. Email before booking to confirm availability."
+    },
+    {
+      "question": "Where in Edmonton is the studio?",
+      "answer": "The studio is on Edmonton's north side. The exact address is shared when your appointment is confirmed."
+    }
+  ]
+}

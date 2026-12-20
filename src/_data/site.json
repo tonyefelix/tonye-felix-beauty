@@ -1,0 +1,48 @@
+{
+  "name": "Tonye Felix Beauty",
+  "logo_line1": "tonye felix",
+  "logo_line2": "beauty",
+  "tagline": "Bridal and event makeup artistry from a studio on Edmonton's north side, with home service and travel for weddings and events.",
+  "email": "tonyefelixbeauty@gmail.com",
+  "phone": "+1 825 785 9378",
+  "location": "North Edmonton, Alberta",
+  "instagram": "https://www.instagram.com/tonyefelixbeauty/",
+  "tiktok": "https://www.tiktok.com/@tonyefelixbeauty",
+  "booking_link": "https://tonyefelixbeauty.setmore.com/",
+  "reviews_link": "https://tonyefelixbeauty.setmore.com/reviews?sortBy=highestRated",
+  "reviews_summary": "Rated 5.0 from 19 reviews on Setmore",
+  "header_button": {
+    "label": "Book now",
+    "link": "contact.html#book"
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "link": "index.html"
+    },
+    {
+      "label": "Bridal",
+      "link": "bridal.html"
+    },
+    {
+      "label": "Services & classes",
+      "link": "services.html"
+    },
+    {
+      "label": "About",
+      "link": "about.html"
+    },
+    {
+      "label": "Contact",
+      "link": "contact.html"
+    }
+  ],
+  "newsletter": {
+    "show": true,
+    "heading": "Join the *list*",
+    "text": "Monthly beauty tips, booking openings and client-only offers. One email a month.",
+    "consent": "Yes, Tonye Felix Beauty may email me. I can unsubscribe anytime.",
+    "button": "Subscribe"
+  },
+  "footer_note": "© 2026 Tonye Felix Beauty · Edmonton, Alberta"
+}

@@ -1,0 +1,182 @@
+{
+  "title": "Bridal makeup | Tonye Felix Beauty",
+  "description": "Bridal makeup in Edmonton: trials, wedding-day glam, traditional weddings and bridal party makeup. Send a bridal enquiry for a personalized proposal.",
+  "sections": [
+    {
+      "type": "hero",
+      "show": true,
+      "background": "Default",
+      "kicker": "Bridal makeup · Edmonton & beyond",
+      "heading": "Your wedding morning, calm and *beautiful*",
+      "text": "From your trial to your last dance, every bridal booking is planned around you: your skin, your outfits, your timeline and the look you've been dreaming of.",
+      "image": "/images/pink.jpg",
+      "image_alt": "Smiling bride in a pink and red robe on her wedding morning",
+      "layout": "Contained",
+      "image_side": "Right",
+      "buttons": [
+        {
+          "label": "Start your enquiry",
+          "link": "#enquire",
+          "style": "Solid"
+        },
+        {
+          "label": "See prices",
+          "link": "#packages",
+          "style": "Outline"
+        }
+      ],
+      "stats": []
+    },
+    {
+      "type": "features",
+      "show": true,
+      "background": "Alt",
+      "heading": "Every bridal booking *includes*",
+      "items": [
+        {
+          "icon": "heart",
+          "title": "A look planned with you",
+          "text": "Your consultation covers your skin, outfits, headpiece and inspiration photos before anything is decided."
+        },
+        {
+          "icon": "check",
+          "title": "No surprises on the day",
+          "text": "Every product and shade from your trial is written down, so your wedding look matches it."
+        },
+        {
+          "icon": "car",
+          "title": "Makeup that comes to you",
+          "text": "On-location service where you're getting ready, with early start times available."
+        },
+        {
+          "icon": "gift",
+          "title": "Your own touch-up kit",
+          "text": "Included with every bridal booking, so you stay fresh through photos, dinner and dancing."
+        }
+      ]
+    },
+    {
+      "type": "price_list",
+      "show": true,
+      "background": "Default",
+      "anchor": "packages",
+      "kicker": "Bridal prices",
+      "heading": "Bridal *packages*",
+      "text": "All prices in Canadian dollars. Travel is usually included for large bridal bookings, and waived for 5 or more bridesmaids.",
+      "items": [
+        {
+          "title": "Bridal trial + bridal makeup",
+          "text": "Your trial session plus your wedding-day application, bundled.",
+          "price": "$450",
+          "button": "Enquire",
+          "link": "#enquire"
+        },
+        {
+          "title": "Bridal makeup",
+          "text": "Full wedding-day application for the bride.",
+          "price": "$350",
+          "button": "Enquire",
+          "link": "#enquire"
+        },
+        {
+          "title": "Traditional wedding makeup",
+          "text": "Makeup tailored for traditional ceremony attire.",
+          "price": "$350",
+          "button": "Enquire",
+          "link": "#enquire"
+        },
+        {
+          "title": "Bridal trial",
+          "text": "A trial run to perfect your wedding-day look ahead of time.",
+          "price": "$150",
+          "button": "Book",
+          "link": "https://tonyefelixbeauty.setmore.com/book?step=additional-products&type=service&staff=60d8a3aa-b0cc-4ba8-a021-5d5793e44833&staffSelected=false&products=sbc5d103ec3e4ebaacc013c8f7e1c74e2e421dcf1"
+        },
+        {
+          "title": "Bridesmaid makeup",
+          "text": "Per person for your wedding party. Allow 45 minutes to 1 hour each.",
+          "price": "$130",
+          "button": "Enquire",
+          "link": "#enquire"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "show": true,
+      "background": "Dark",
+      "heading": "How bridal booking *works*",
+      "items": [
+        {
+          "title": "Send your enquiry",
+          "text": "Tell us about your day using the form below."
+        },
+        {
+          "title": "Receive your proposal",
+          "text": "A personalized proposal with your services, total and deposit."
+        },
+        {
+          "title": "Sign your agreement",
+          "text": "It sets out times, services and payments, so everyone is protected."
+        },
+        {
+          "title": "Pay your deposit",
+          "text": "30% of bridal services, plus $20 per bridal party member. Your date is reserved once it arrives."
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "show": true,
+      "background": "Default",
+      "heading": "Real *brides*",
+      "columns": 4,
+      "images": [
+        {
+          "image": "/images/veil.jpg",
+          "alt": "Bride in a veil and crystal necklace with soft glam makeup"
+        },
+        {
+          "image": "/images/bridesmaid.jpg",
+          "alt": "Bridesmaid with soft glam makeup"
+        },
+        {
+          "image": "/images/robe.jpg",
+          "alt": "Smiling bride in her robe with glowing makeup"
+        },
+        {
+          "image": "/images/traditional.jpg",
+          "alt": "Bride in a red traditional outfit having her gele tied"
+        }
+      ]
+    },
+    {
+      "type": "bridal_form",
+      "show": true,
+      "background": "Alt",
+      "anchor": "enquire",
+      "kicker": "Bridal enquiry",
+      "heading": "Tell us about your *day*",
+      "text": "Share a few details and you'll receive a personalized proposal with your services, total and deposit."
+    },
+    {
+      "type": "cta",
+      "show": true,
+      "background": "Dark",
+      "heading": "Ready to feel *beautiful?*",
+      "text": "Book your appointment online, or start a bridal enquiry for your wedding day.",
+      "buttons": [
+        {
+          "label": "Book an appointment",
+          "link": "{booking}",
+          "style": "Solid"
+        },
+        {
+          "label": "Bridal enquiry",
+          "link": "#enquire",
+          "style": "Outline"
+        }
+      ]
+    }
+  ]
+}

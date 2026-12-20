@@ -1,0 +1,157 @@
+{#- Every page is a list of sections. Each section type below is one block you can add, reorder or hide in the control panel. -#}
+
+{% macro icon(name, icons) -%}
+{%- if name and name != "none" and icons[name] -%}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{{ icons[name] | safe }}</svg>{%- endif -%}
+{%- endmacro %}
+
+{% macro buttons(list, site) -%}
+{%- if list and list.length -%}<div class="btns">{% for b in list %}<a class="btn{% if b.style == 'Outline' %} ghost{% endif %}" href="{{ b.link | link(site) }}">{{ b.label }}</a>{% endfor %}</div>{%- endif -%}
+{%- endmacro %}
+
+{% macro head(sec, site) -%}
+{%- if sec.kicker or sec.heading or sec.button -%}
+<div class="head"><div>{% if sec.kicker %}<p class="kicker">{{ sec.kicker }}</p>{% endif %}{% if sec.heading %}<h2>{{ sec.heading | md | safe }}</h2>{% endif %}</div>
+{%- if sec.button and sec.button.label %}<a class="btn ghost" href="{{ sec.button.link | link(site) }}">{{ sec.button.label }}</a>{% endif %}</div>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro render(sec, site, services, classes, reviews, faq, icons) %}
+{%- set bg = (sec.background or "Default") | lower -%}
+{%- set id = ' id="' + sec.anchor + '"' if sec.anchor else '' -%}
+
+{%- if sec.type == "hero" and sec.layout == "Full-height split" %}
+<section class="hero{% if sec.image_side == 'Left' %} flip{% endif %} bg-{{ bg }}"{{ id | safe }}>
+<div class="txt">
+{% if sec.kicker %}<p class="kicker">{{ sec.kicker }}</p>{% endif %}
+<h1>{{ sec.heading | md | safe }}</h1>
+{% if sec.text %}<p class="lede">{{ sec.text | md | safe }}</p>{% endif %}
+{{ buttons(sec.buttons, site) }}
+{% if sec.stats and sec.stats.length %}<div class="stats">{% for st in sec.stats %}<div>{{ icon(st.icon, icons) }}<b>{{ st.title }}</b><span>{{ st.text | md | safe }}</span></div>{% endfor %}</div>{% endif %}
+</div>
+<img src="{{ sec.image | img }}" alt="{{ sec.image_alt }}" fetchpriority="high">
+</section>
+
+{%- elif sec.type == "hero" %}
+<section class="bg-{{ bg }}"{{ id | safe }}><div class="wrap phero{% if sec.image_side == 'Left' %} flip{% endif %}">
+<div>{% if sec.kicker %}<p class="kicker">{{ sec.kicker }}</p>{% endif %}<h1>{{ sec.heading | md | safe }}</h1>
+{% if sec.text %}<p class="lede" style="margin-top:22px">{{ sec.text | md | safe }}</p>{% endif %}
+{{ buttons(sec.buttons, site) }}
+{% if sec.stats and sec.stats.length %}<div class="stats">{% for st in sec.stats %}<div>{{ icon(st.icon, icons) }}<b>{{ st.title }}</b><span>{{ st.text | md | safe }}</span></div>{% endfor %}</div>{% endif %}
+</div>
+{% if sec.image %}<img src="{{ sec.image | img }}" alt="{{ sec.image_alt }}">{% endif %}
+</div></section>
+
+{%- elif sec.type == "cards" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap">{{ head(sec, site) }}
+<div class="cards">{% for c in sec.items %}<article class="card">{% if c.image %}<img src="{{ c.image | img }}" alt="{{ c.alt }}" loading="lazy">{% endif %}<div class="in">{{ icon(c.icon, icons) }}<h3>{{ c.title }}</h3>{% if c.price %}<p class="price">{{ c.price }}</p>{% endif %}<p>{{ c.text | md | safe }}</p>{% if c.link_label %}<a href="{{ c.link | link(site) }}" class="more">{{ c.link_label }}</a>{% endif %}</div></article>{% endfor %}</div>
+</div></section>
+
+{%- elif sec.type == "gallery" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap">{{ head(sec, site) }}
+<div class="gallery" style="--cols:{{ sec.columns or 3 }}">{% for g in sec.images %}<img src="{{ g.image | img }}" alt="{{ g.alt }}" loading="lazy">{% endfor %}</div>
+</div></section>
+
+{%- elif sec.type == "reviews" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap">
+<div class="head"><div><h2>{{ sec.heading | md | safe }}</h2>{% if site.reviews_summary %}<p class="note" style="margin-top:10px"><a href="{{ site.reviews_link }}">{{ site.reviews_summary }}</a></p>{% endif %}</div><div class="arrows"><button data-prev aria-label="Previous review">←</button><button data-next aria-label="Next review">→</button></div></div>
+<div class="reviews" tabindex="0" aria-label="Client reviews">{% for r in reviews.items | shown %}<figure class="review"><blockquote>“{{ r.quote }}”</blockquote><figcaption>— {{ r.name }}</figcaption></figure>{% endfor %}</div>
+</div></section>
+
+{%- elif sec.type == "split" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap split{% if sec.image_side == 'Right' %} flip{% endif %}">
+<img src="{{ sec.image | img }}" alt="{{ sec.image_alt }}" loading="lazy">
+<div>{% if sec.kicker %}<p class="kicker">{{ sec.kicker }}</p>{% endif %}<h2>{{ sec.heading | md | safe }}</h2><div class="lede" style="margin-top:18px">{{ sec.text | paras | safe }}</div>{{ buttons(sec.buttons, site) }}</div>
+</div></section>
+
+{%- elif sec.type == "faq" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap twocol">
+<div><h2>{{ sec.heading | md | safe }}</h2>{% if sec.text %}<p class="lede" style="margin-top:16px">{{ sec.text | md | safe }}</p>{% endif %}</div>
+<div>{% for q in faq.items %}<details><summary>{{ q.question }}</summary><p>{{ q.answer | md | safe }}</p></details>{% endfor %}</div>
+</div></section>
+
+{%- elif sec.type == "cta" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap ctarow">
+<div><h2>{{ sec.heading | md | safe }}</h2>{% if sec.text %}<p class="soft" style="margin-top:12px">{{ sec.text | md | safe }}</p>{% endif %}</div>
+{{ buttons(sec.buttons, site) }}
+</div></section>
+
+{%- elif sec.type == "features" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap">{{ head(sec, site) }}
+<div class="steps plain">{% for f in sec.items %}<div class="step">{{ icon(f.icon, icons) }}<h3>{{ f.title }}</h3><p>{{ f.text | md | safe }}</p></div>{% endfor %}</div>
+</div></section>
+
+{%- elif sec.type == "steps" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap">{{ head(sec, site) }}
+<div class="steps">{% for f in sec.items %}<div class="step"><h3>{{ f.title }}</h3><p>{{ f.text | md | safe }}</p></div>{% endfor %}</div>
+</div></section>
+
+{%- elif sec.type == "price_list" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap">
+<div class="head"><div>{% if sec.kicker %}<p class="kicker">{{ sec.kicker }}</p>{% endif %}<h2>{{ sec.heading | md | safe }}</h2></div>{% if sec.text %}<p class="note" style="max-width:40ch">{{ sec.text | md | safe }}</p>{% endif %}</div>
+<div class="list">{% for r in sec.items %}<div class="row"><div><h3>{{ r.title }}</h3><p>{{ r.text | md | safe }}</p></div><span class="price">{{ r.price }}</span>{% if r.button %}<a class="btn ghost" href="{{ r.link | link(site) }}">{{ r.button }}</a>{% endif %}</div>{% endfor %}</div>
+</div></section>
+
+{%- elif sec.type == "services" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap">
+<div class="head"><h2>{{ sec.heading | md | safe }}</h2>{% if sec.text %}<p class="note" style="max-width:44ch">{{ sec.text | md | safe }}</p>{% endif %}</div>
+<div class="cards">{% for v in services.items | shown %}<article class="svc">{% if v.image %}<img src="{{ v.image | img }}" alt="{{ v.alt }}" loading="lazy">{% endif %}<div class="in"><h3>{{ v.name }}</h3><p class="price">{{ v.price }}</p><p>{{ v.text | md | safe }}{% if v.duration %} {{ v.duration }}.{% endif %}</p><a class="btn" href="{{ v.link | link(site) }}">Book now</a></div></article>{% endfor %}</div>
+</div></section>
+
+{%- elif sec.type == "classes" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap">{{ head(sec, site) }}
+<div class="clgrid">{% if sec.image %}<img src="{{ sec.image | img }}" alt="{{ sec.image_alt }}" loading="lazy">{% endif %}
+<div class="steps plain">{% for c in classes.items | shown %}<div class="step"><h3>{{ c.name }}</h3><p class="price">{{ c.price }} · <span class="dur">{{ c.duration }}</span></p><p>{{ c.text | md | safe }}</p><a class="btn" href="{{ c.link | link(site) }}">Book this class</a></div>{% endfor %}</div></div>
+</div></section>
+
+{%- elif sec.type == "text_columns" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap twocol">
+{% for t in sec.items %}<div class="prose">{% if t.heading %}<h2>{{ t.heading | md | safe }}</h2>{% endif %}{{ t.text | paras | safe }}</div>{% endfor %}
+</div></section>
+
+{%- elif sec.type == "quote" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap" style="max-width:860px;text-align:center">
+<blockquote class="bigq">“{{ sec.text }}”</blockquote>{% if sec.by %}<p class="note" style="margin-top:20px">— {{ sec.by }}</p>{% endif %}
+</div></section>
+
+{%- elif sec.type == "bridal_form" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap" style="max-width:880px">
+{% if sec.kicker %}<p class="kicker">{{ sec.kicker }}</p>{% endif %}<h2>{{ sec.heading | md | safe }}</h2>
+{% if sec.text %}<p class="lede" style="margin:16px 0 36px">{{ sec.text | md | safe }}</p>{% endif %}
+<form name="bridal-enquiry" method="POST" data-netlify="true" netlify-honeypot="company">
+<input type="hidden" name="form-name" value="bridal-enquiry">
+<label class="hp">Company <input name="company" id="b-company" tabindex="-1" autocomplete="off"></label>
+<label>Your name <input name="name" id="b-name" required autocomplete="name"></label>
+<label>Email <input type="email" name="email" id="b-email" required autocomplete="email"></label>
+<label>Phone <input type="tel" name="phone" id="b-phone" autocomplete="tel"></label>
+<label>Wedding date <input type="date" name="wedding-date" id="b-date" required></label>
+<label>Ceremony type <select name="ceremony" id="b-ceremony"><option>White wedding</option><option>Traditional wedding</option><option>Both</option><option>Civil / court</option><option>Other</option></select></label>
+<label>Where are you getting ready? <input name="location" id="b-location" placeholder="Venue, address or city"></label>
+<label>Ready-by time <input type="time" name="ready-by" id="b-ready"></label>
+<label>Bridesmaids and moms needing makeup <input type="number" min="0" max="30" name="party-size" id="b-party" value="0"></label>
+<fieldset class="full"><legend>Services you're interested in</legend>
+<label class="chk"><input type="checkbox" name="services" value="Bridal makeup" id="b-s1" checked> Bridal makeup</label>
+<label class="chk"><input type="checkbox" name="services" value="Bridal trial" id="b-s2"> Bridal trial</label>
+<label class="chk"><input type="checkbox" name="services" value="Traditional makeup" id="b-s3"> Traditional makeup</label>
+<label class="chk"><input type="checkbox" name="services" value="Bridal party" id="b-s4"> Bridal party</label></fieldset>
+<label>How did you hear about us? <select name="heard" id="b-heard"><option>Instagram</option><option>TikTok</option><option>A friend or past client</option><option>Google</option><option>Other</option></select></label>
+<label class="full">Anything else? <textarea name="message" id="b-message" placeholder="Your vision, outfits, inspiration, questions"></textarea></label>
+<div class="full" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap"><button class="btn" type="submit">Send enquiry</button><span class="note">Prefer email? <a href="mailto:{{ site.email }}">{{ site.email }}</a></span></div>
+<p class="sent" role="status"></p>
+</form></div></section>
+
+{%- elif sec.type == "contact_form" %}
+<section class="band bg-{{ bg }}"{{ id | safe }}><div class="wrap" style="max-width:880px">
+<h2>{{ sec.heading | md | safe }}</h2>{% if sec.text %}<p class="lede" style="margin:16px 0 36px">{{ sec.text | md | safe }}</p>{% endif %}
+<form name="contact" method="POST" data-netlify="true" netlify-honeypot="company">
+<input type="hidden" name="form-name" value="contact">
+<label class="hp">Company <input name="company" id="c-company" tabindex="-1" autocomplete="off"></label>
+<label>Your name <input name="name" id="c-name" required autocomplete="name"></label>
+<label>Email <input type="email" name="email" id="c-email" required autocomplete="email"></label>
+<label>Phone <input type="tel" name="phone" id="c-phone" autocomplete="tel"></label>
+<label>Event date <input type="date" name="event-date" id="c-date"></label>
+<label class="full">Message <textarea name="message" id="c-message" required></textarea></label>
+<div class="full"><button class="btn" type="submit">Send message</button></div>
+<p class="sent" role="status"></p>
+</form></div></section>
+{%- endif %}
+{% endmacro %}

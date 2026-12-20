@@ -1,0 +1,71 @@
+{
+  "title": "Services, prices & classes | Tonye Felix Beauty",
+  "description": "Makeup services and prices in Edmonton: event makeup, bridesmaids, bridal trials, bridal and traditional wedding makeup, plus one-on-one makeup classes.",
+  "sections": [
+    {
+      "type": "hero",
+      "show": true,
+      "background": "Default",
+      "kicker": "Services & prices",
+      "heading": "Find your perfect *look*",
+      "text": "Every booking includes a personal consultation to tailor your makeup to your skin, features and event. Choose a service to check availability and book.",
+      "image": "/images/bonnet.jpg",
+      "image_alt": "Soft peach glam with closed eyes",
+      "layout": "Contained",
+      "image_side": "Right",
+      "buttons": [
+        {
+          "label": "Book a service",
+          "link": "#services",
+          "style": "Solid"
+        },
+        {
+          "label": "Makeup classes",
+          "link": "#classes",
+          "style": "Outline"
+        }
+      ],
+      "stats": []
+    },
+    {
+      "type": "services",
+      "show": true,
+      "background": "Alt",
+      "anchor": "services",
+      "heading": "Makeup *services*",
+      "text": "Prices in Canadian dollars. A non-refundable deposit secures your booking: $20 for event and bridal party clients, 30% of bridal services for brides."
+    },
+    {
+      "type": "text_columns",
+      "show": true,
+      "background": "Default",
+      "items": [
+        {
+          "heading": "Home *service*",
+          "text": "Prefer to get ready at home? Home service appointments are available throughout Edmonton. A travel fee applies, calculated once your exact location is confirmed. Note “Requesting home service” and your location when you book or get in touch."
+        },
+        {
+          "heading": "Travel *bookings*",
+          "text": "Available to travel out of Edmonton for weddings and events. Email [tonyefelixbeauty@gmail.com](mailto:tonyefelixbeauty@gmail.com) before booking to confirm availability and conditions."
+        }
+      ]
+    },
+    {
+      "type": "classes",
+      "show": true,
+      "background": "Dark",
+      "anchor": "classes",
+      "kicker": "One-on-one classes",
+      "heading": "Learn to do your own makeup like a *pro*",
+      "image": "/images/braids.jpg",
+      "image_alt": "Bold winged liner and bronze glam"
+    },
+    {
+      "type": "faq",
+      "show": true,
+      "background": "Default",
+      "heading": "Good to *know*",
+      "text": "Answers to the questions clients ask most. Still wondering about something? [Get in touch](contact.html)."
+    }
+  ]
+}

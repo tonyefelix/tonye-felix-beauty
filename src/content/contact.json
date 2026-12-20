@@ -1,0 +1,74 @@
+{
+  "title": "Book & contact | Tonye Felix Beauty",
+  "description": "Book a makeup appointment online or get in touch with Tonye Felix Beauty in Edmonton.",
+  "sections": [
+    {
+      "type": "hero",
+      "show": true,
+      "background": "Default",
+      "anchor": "book",
+      "kicker": "Book & contact",
+      "heading": "Let's book your *appointment*",
+      "text": "Event, bridesmaid and trial appointments can be booked online. Brides, start with a bridal enquiry so your proposal can be put together.",
+      "image": "/images/guests.jpg",
+      "image_alt": "Two wedding guests with soft glam makeup",
+      "layout": "Contained",
+      "image_side": "Right",
+      "buttons": [
+        {
+          "label": "Book online",
+          "link": "{booking}",
+          "style": "Solid"
+        },
+        {
+          "label": "Bridal enquiry",
+          "link": "bridal.html#enquire",
+          "style": "Outline"
+        }
+      ],
+      "stats": [
+        {
+          "icon": "mail",
+          "title": "Email",
+          "text": "[tonyefelixbeauty@gmail.com](mailto:tonyefelixbeauty@gmail.com)"
+        },
+        {
+          "icon": "camera",
+          "title": "Instagram",
+          "text": "[@tonyefelixbeauty](https://www.instagram.com/tonyefelixbeauty/)"
+        },
+        {
+          "icon": "map-pin",
+          "title": "Studio",
+          "text": "North Edmonton, Alberta"
+        }
+      ]
+    },
+    {
+      "type": "contact_form",
+      "show": true,
+      "background": "Alt",
+      "heading": "Send a *message*",
+      "text": "Questions about a service, home service or travel? Send a note and we'll get back to you."
+    },
+    {
+      "type": "cta",
+      "show": true,
+      "background": "Dark",
+      "heading": "Ready to feel *beautiful?*",
+      "text": "Book your appointment online, or start a bridal enquiry for your wedding day.",
+      "buttons": [
+        {
+          "label": "Book an appointment",
+          "link": "{booking}",
+          "style": "Solid"
+        },
+        {
+          "label": "Bridal enquiry",
+          "link": "bridal.html#enquire",
+          "style": "Outline"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "heading": [
+    {
+      "name": "Newsreader",
+      "spec": "ital,opsz,wght@0,6..72,400;1,6..72,400",
+      "fallback": "Georgia,serif"
+    },
+    {
+      "name": "Playfair Display",
+      "spec": "ital,wght@0,400;1,400",
+      "fallback": "Georgia,serif"
+    },
+    {
+      "name": "Cormorant Garamond",
+      "spec": "ital,wght@0,500;1,500",
+      "fallback": "Georgia,serif"
+    },
+    {
+      "name": "Libre Caslon Text",
+      "spec": "ital,wght@0,400;1,400",
+      "fallback": "Georgia,serif"
+    },
+    {
+      "name": "DM Serif Display",
+      "spec": "ital@0;1",
+      "fallback": "Georgia,serif"
+    },
+    {
+      "name": "Bodoni Moda",
+      "spec": "ital,opsz,wght@0,6..96,400;1,6..96,400",
+      "fallback": "Georgia,serif"
+    },
+    {
+      "name": "Gilda Display",
+      "spec": "",
+      "fallback": "Georgia,serif"
+    },
+    {
+      "name": "Jost",
+      "spec": "ital,wght@0,400;1,400",
+      "fallback": "Arial,sans-serif"
+    }
+  ],
+  "body": [
+    {
+      "name": "Jost",
+      "spec": "wght@400;500",
+      "fallback": "'Helvetica Neue',Arial,sans-serif"
+    },
+    {
+      "name": "Inter",
+      "spec": "wght@400;500",
+      "fallback": "Arial,sans-serif"
+    },
+    {
+      "name": "Lato",
+      "spec": "wght@400;700",
+      "fallback": "Arial,sans-serif"
+    },
+    {
+      "name": "Montserrat",
+      "spec": "wght@400;500",
+      "fallback": "Arial,sans-serif"
+    },
+    {
+      "name": "Poppins",
+      "spec": "wght@400;500",
+      "fallback": "Arial,sans-serif"
+    },
+    {
+      "name": "Nunito Sans",
+      "spec": "wght@400;600",
+      "fallback": "Arial,sans-serif"
+    },
+    {
+      "name": "Work Sans",
+      "spec": "wght@400;500",
+      "fallback": "Arial,sans-serif"
+    }
+  ]
+}

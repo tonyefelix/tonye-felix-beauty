@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "name": "Master Your Full Face Routine",
+      "price": "$200",
+      "duration": "3 hours",
+      "text": "Learn a complete everyday look, from skin prep to finish.",
+      "link": "https://tonyefelixbeauty.setmore.com/book?step=additional-products&type=service&staff=60d8a3aa-b0cc-4ba8-a021-5d5793e44833&staffSelected=false&products=a4f9e430-cf39-4f44-9a85-185e9289cbbc",
+      "show": true
+    },
+    {
+      "name": "Master Your Base Routine",
+      "price": "$150",
+      "duration": "2 hours",
+      "text": "Flawless skin: foundation, concealer and setting that lasts.",
+      "link": "https://tonyefelixbeauty.setmore.com/book?step=additional-products&type=service&staff=60d8a3aa-b0cc-4ba8-a021-5d5793e44833&staffSelected=false&products=6d3dc85f-4aa1-48bb-83da-00865ca00612",
+      "show": true
+    },
+    {
+      "name": "Eyeshadow Essentials",
+      "price": "$80",
+      "duration": "1 hour 30 minutes",
+      "text": "Blending, placement and looks you can do in minutes.",
+      "link": "https://tonyefelixbeauty.setmore.com/book?step=additional-products&type=service&staff=60d8a3aa-b0cc-4ba8-a021-5d5793e44833&staffSelected=false&products=31169285-cfa2-4678-b40e-87dce9e7b22b",
+      "show": true
+    },
+    {
+      "name": "How to Draw Your Brows Like a Pro",
+      "price": "$50",
+      "duration": "1 hour 30 minutes",
+      "text": "Natural, defined brows that suit your face.",
+      "link": "https://tonyefelixbeauty.setmore.com/book?step=additional-products&type=service&staff=60d8a3aa-b0cc-4ba8-a021-5d5793e44833&staffSelected=false&products=757bf8de-d852-4f35-964f-0bc9d7800f15",
+      "show": true
+    }
+  ]
+}

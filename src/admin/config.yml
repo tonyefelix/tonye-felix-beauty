@@ -1,0 +1,6551 @@
+# Control panel setup. Written as JSON, which the control panel reads as YAML.
+{
+ "backend": {
+  "name": "github",
+  "repo": "tonyefelix/tonye-felix-beauty",
+  "branch": "main"
+ },
+ "site_url": "https://tonyefelixbeauty.ca",
+ "display_url": "https://tonyefelixbeauty.ca",
+ "logo_url": "/images/soti.jpg",
+ "media_folder": "src/images",
+ "public_folder": "/images",
+ "collections": [
+  {
+   "name": "design",
+   "label": "Design",
+   "files": [
+    {
+     "name": "settings",
+     "label": "Fonts, colours & layout",
+     "file": "src/_data/settings.json",
+     "fields": [
+      {
+       "name": "heading_font",
+       "label": "Heading font",
+       "widget": "select",
+       "options": [
+        "Newsreader",
+        "Playfair Display",
+        "Cormorant Garamond",
+        "Libre Caslon Text",
+        "DM Serif Display",
+        "Bodoni Moda",
+        "Gilda Display",
+        "Jost"
+       ]
+      },
+      {
+       "name": "body_font",
+       "label": "Body font",
+       "widget": "select",
+       "options": [
+        "Jost",
+        "Inter",
+        "Lato",
+        "Montserrat",
+        "Poppins",
+        "Nunito Sans",
+        "Work Sans"
+       ]
+      },
+      {
+       "name": "heading_size",
+       "label": "Heading size",
+       "widget": "select",
+       "options": [
+        "Small",
+        "Medium",
+        "Large"
+       ]
+      },
+      {
+       "name": "body_size",
+       "label": "Body text size (px)",
+       "widget": "number",
+       "value_type": "int",
+       "min": 14,
+       "max": 20
+      },
+      {
+       "name": "section_spacing",
+       "label": "Space between sections (px)",
+       "widget": "number",
+       "value_type": "int",
+       "min": 40,
+       "max": 140,
+       "step": 4
+      },
+      {
+       "name": "button_shape",
+       "label": "Button shape",
+       "widget": "select",
+       "options": [
+        "Pill",
+        "Rounded",
+        "Square"
+       ]
+      },
+      {
+       "name": "image_corners",
+       "label": "Photo corner rounding (px)",
+       "widget": "number",
+       "value_type": "int",
+       "min": 0,
+       "max": 40
+      },
+      {
+       "name": "show_theme_switch",
+       "label": "Show the Light / Dark / Auto switch",
+       "widget": "boolean",
+       "default": true
+      },
+      {
+       "name": "default_theme",
+       "label": "Default theme for new visitors",
+       "widget": "select",
+       "options": [
+        "Auto",
+        "Light",
+        "Dark"
+       ]
+      },
+      {
+       "name": "colors",
+       "label": "Colours (light mode)",
+       "widget": "object",
+       "fields": [
+        {
+         "name": "background",
+         "label": "Background",
+         "widget": "color"
+        },
+        {
+         "name": "alt_background",
+         "label": "Alternate background",
+         "widget": "color"
+        },
+        {
+         "name": "panel",
+         "label": "Cards & panels",
+         "widget": "color"
+        },
+        {
+         "name": "text",
+         "label": "Main text",
+         "widget": "color"
+        },
+        {
+         "name": "soft_text",
+         "label": "Soft text",
+         "widget": "color"
+        },
+        {
+         "name": "lines",
+         "label": "Lines",
+         "widget": "color"
+        },
+        {
+         "name": "accent",
+         "label": "Accent (buttons, headings)",
+         "widget": "color"
+        }
+       ]
+      },
+      {
+       "name": "dark_colors",
+       "label": "Colours (dark mode)",
+       "widget": "object",
+       "collapsed": true,
+       "fields": [
+        {
+         "name": "background",
+         "label": "Background",
+         "widget": "color"
+        },
+        {
+         "name": "alt_background",
+         "label": "Alternate background",
+         "widget": "color"
+        },
+        {
+         "name": "panel",
+         "label": "Cards & panels",
+         "widget": "color"
+        },
+        {
+         "name": "text",
+         "label": "Main text",
+         "widget": "color"
+        },
+        {
+         "name": "soft_text",
+         "label": "Soft text",
+         "widget": "color"
+        },
+        {
+         "name": "lines",
+         "label": "Lines",
+         "widget": "color"
+        },
+        {
+         "name": "accent",
+         "label": "Accent (buttons, headings)",
+         "widget": "color"
+        }
+       ]
+      },
+      {
+       "name": "band_color",
+       "label": "Dark band & footer colour",
+       "widget": "color"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "business",
+   "label": "Business info",
+   "files": [
+    {
+     "name": "site",
+     "label": "Name, contact, menu & newsletter",
+     "file": "src/_data/site.json",
+     "fields": [
+      {
+       "name": "name",
+       "label": "Business name",
+       "widget": "string"
+      },
+      {
+       "name": "logo_line1",
+       "label": "Logo first line",
+       "widget": "string"
+      },
+      {
+       "name": "logo_line2",
+       "label": "Logo second line (italic)",
+       "widget": "string"
+      },
+      {
+       "name": "tagline",
+       "label": "Footer description",
+       "widget": "text"
+      },
+      {
+       "name": "email",
+       "label": "Email",
+       "widget": "string"
+      },
+      {
+       "name": "phone",
+       "label": "Phone",
+       "widget": "string"
+      },
+      {
+       "name": "location",
+       "label": "Location",
+       "widget": "string"
+      },
+      {
+       "name": "instagram",
+       "label": "Instagram link",
+       "widget": "string"
+      },
+      {
+       "name": "tiktok",
+       "label": "TikTok link",
+       "widget": "string"
+      },
+      {
+       "name": "booking_link",
+       "label": "Main booking link (Setmore)",
+       "widget": "string"
+      },
+      {
+       "name": "reviews_link",
+       "label": "Reviews link",
+       "widget": "string"
+      },
+      {
+       "name": "reviews_summary",
+       "label": "Reviews summary line",
+       "widget": "string"
+      },
+      {
+       "name": "header_button",
+       "label": "Top menu button",
+       "widget": "object",
+       "fields": [
+        {
+         "name": "label",
+         "label": "Text",
+         "widget": "string"
+        },
+        {
+         "name": "link",
+         "label": "Link",
+         "widget": "string"
+        }
+       ]
+      },
+      {
+       "name": "nav",
+       "label": "Menu links",
+       "widget": "list",
+       "summary": "{{fields.label}}",
+       "fields": [
+        {
+         "name": "label",
+         "label": "Text",
+         "widget": "string"
+        },
+        {
+         "name": "link",
+         "label": "Link",
+         "widget": "string"
+        }
+       ]
+      },
+      {
+       "name": "newsletter",
+       "label": "Newsletter sign-up",
+       "widget": "object",
+       "fields": [
+        {
+         "name": "show",
+         "label": "Show on every page",
+         "widget": "boolean",
+         "default": true
+        },
+        {
+         "name": "heading",
+         "label": "Heading",
+         "widget": "string"
+        },
+        {
+         "name": "text",
+         "label": "Text",
+         "widget": "text"
+        },
+        {
+         "name": "consent",
+         "label": "Permission tick-box wording",
+         "widget": "string"
+        },
+        {
+         "name": "button",
+         "label": "Button text",
+         "widget": "string"
+        }
+       ]
+      },
+      {
+       "name": "footer_note",
+       "label": "Copyright line",
+       "widget": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lists",
+   "label": "Services, classes, reviews & FAQ",
+   "files": [
+    {
+     "name": "services",
+     "label": "Services",
+     "file": "src/_data/services.json",
+     "fields": [
+      {
+       "name": "items",
+       "label": "Services",
+       "widget": "list",
+       "summary": "{{fields.name}} {{fields.price}}",
+       "fields": [
+        {
+         "name": "name",
+         "label": "Service",
+         "widget": "string"
+        },
+        {
+         "name": "price",
+         "label": "Price",
+         "widget": "string"
+        },
+        {
+         "name": "duration",
+         "label": "Duration",
+         "widget": "string",
+         "required": false
+        },
+        {
+         "name": "text",
+         "label": "Description",
+         "widget": "text"
+        },
+        {
+         "name": "image",
+         "label": "Photo",
+         "widget": "image",
+         "required": false
+        },
+        {
+         "name": "alt",
+         "label": "Photo description",
+         "widget": "string",
+         "required": false
+        },
+        {
+         "name": "link",
+         "label": "Booking link",
+         "widget": "string"
+        },
+        {
+         "name": "show",
+         "label": "Show on site",
+         "widget": "boolean",
+         "default": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "classes",
+     "label": "Classes",
+     "file": "src/_data/classes.json",
+     "fields": [
+      {
+       "name": "items",
+       "label": "Classes",
+       "widget": "list",
+       "summary": "{{fields.name}} {{fields.price}}",
+       "fields": [
+        {
+         "name": "name",
+         "label": "Class",
+         "widget": "string"
+        },
+        {
+         "name": "price",
+         "label": "Price",
+         "widget": "string"
+        },
+        {
+         "name": "duration",
+         "label": "Duration",
+         "widget": "string"
+        },
+        {
+         "name": "text",
+         "label": "Description",
+         "widget": "text"
+        },
+        {
+         "name": "link",
+         "label": "Booking link",
+         "widget": "string"
+        },
+        {
+         "name": "show",
+         "label": "Show on site",
+         "widget": "boolean",
+         "default": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "reviews",
+     "label": "Reviews",
+     "file": "src/_data/reviews.json",
+     "fields": [
+      {
+       "name": "items",
+       "label": "Reviews",
+       "widget": "list",
+       "summary": "{{fields.name}}",
+       "fields": [
+        {
+         "name": "quote",
+         "label": "Review",
+         "widget": "text"
+        },
+        {
+         "name": "name",
+         "label": "Client name",
+         "widget": "string"
+        },
+        {
+         "name": "show",
+         "label": "Show on site",
+         "widget": "boolean",
+         "default": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "faq",
+     "label": "Questions & answers",
+     "file": "src/_data/faq.json",
+     "fields": [
+      {
+       "name": "items",
+       "label": "Questions",
+       "widget": "list",
+       "summary": "{{fields.question}}",
+       "fields": [
+        {
+         "name": "question",
+         "label": "Question",
+         "widget": "string"
+        },
+        {
+         "name": "answer",
+         "label": "Answer",
+         "widget": "text",
+         "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pages",
+   "label": "Pages",
+   "files": [
+    {
+     "name": "home",
+     "label": "Home",
+     "file": "src/content/home.json",
+     "fields": [
+      {
+       "name": "title",
+       "label": "Browser tab title",
+       "widget": "string"
+      },
+      {
+       "name": "description",
+       "label": "Google description",
+       "widget": "text"
+      },
+      {
+       "name": "sections",
+       "label": "Sections (drag to reorder)",
+       "widget": "list",
+       "typeKey": "type",
+       "types": [
+        {
+         "name": "hero",
+         "label": "Hero (top of page)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image"
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string"
+          },
+          {
+           "name": "layout",
+           "label": "Layout",
+           "widget": "select",
+           "options": [
+            "Full-height split",
+            "Contained"
+           ],
+           "default": "Contained"
+          },
+          {
+           "name": "image_side",
+           "label": "Photo side",
+           "widget": "select",
+           "options": [
+            "Right",
+            "Left"
+           ],
+           "default": "Right"
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          },
+          {
+           "name": "stats",
+           "label": "Highlights under buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "none"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Small text",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "cards",
+         "label": "Photo cards",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "button",
+           "label": "Button at top right (optional)",
+           "widget": "object",
+           "required": false,
+           "collapsed": true,
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          },
+          {
+           "name": "items",
+           "label": "Cards",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "image",
+             "label": "Photo",
+             "widget": "image",
+             "required": false
+            },
+            {
+             "name": "alt",
+             "label": "Photo description",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "none"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "price",
+             "label": "Price",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            },
+            {
+             "name": "link_label",
+             "label": "Link text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "gallery",
+         "label": "Photo gallery",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "button",
+           "label": "Button at top right (optional)",
+           "widget": "object",
+           "required": false,
+           "collapsed": true,
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          },
+          {
+           "name": "columns",
+           "label": "Photos per row",
+           "widget": "number",
+           "value_type": "int",
+           "min": 2,
+           "max": 5,
+           "default": 3
+          },
+          {
+           "name": "images",
+           "label": "Photos",
+           "widget": "list",
+           "summary": "{{fields.alt}}",
+           "fields": [
+            {
+             "name": "image",
+             "label": "Photo",
+             "widget": "image"
+            },
+            {
+             "name": "alt",
+             "label": "Photo description",
+             "widget": "string"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "reviews",
+         "label": "Client reviews",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          }
+         ]
+        },
+        {
+         "name": "split",
+         "label": "Photo beside text",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image"
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string"
+          },
+          {
+           "name": "image_side",
+           "label": "Photo side",
+           "widget": "select",
+           "options": [
+            "Left",
+            "Right"
+           ],
+           "default": "Left"
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "features",
+         "label": "Icon list",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "items",
+           "label": "Items",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "sparkle"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "steps",
+         "label": "Numbered steps",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "items",
+           "label": "Steps",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "price_list",
+         "label": "Price list",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "items",
+           "label": "Prices",
+           "widget": "list",
+           "summary": "{{fields.title}} {{fields.price}}",
+           "fields": [
+            {
+             "name": "title",
+             "label": "Service",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Description",
+             "widget": "text",
+             "required": false
+            },
+            {
+             "name": "price",
+             "label": "Price",
+             "widget": "string"
+            },
+            {
+             "name": "button",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Button link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "services",
+         "label": "Services (from your services list)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "classes",
+         "label": "Classes (from your classes list)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image",
+           "required": false
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "faq",
+         "label": "Questions & answers",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "text_columns",
+         "label": "Text columns",
+         "widget": "object",
+         "summary": "Text columns",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "items",
+           "label": "Columns",
+           "widget": "list",
+           "summary": "{{fields.heading}}",
+           "fields": [
+            {
+             "name": "heading",
+             "label": "Heading",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text",
+             "hint": "Leave a blank line between paragraphs. Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "quote",
+         "label": "Quote",
+         "widget": "object",
+         "summary": "{{fields.by}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "text",
+           "label": "Quote",
+           "widget": "text"
+          },
+          {
+           "name": "by",
+           "label": "Who said it",
+           "widget": "string",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "cta",
+         "label": "Call to action band",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "bridal_form",
+         "label": "Bridal enquiry form",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "contact_form",
+         "label": "Contact form",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "bridal",
+     "label": "Bridal",
+     "file": "src/content/bridal.json",
+     "fields": [
+      {
+       "name": "title",
+       "label": "Browser tab title",
+       "widget": "string"
+      },
+      {
+       "name": "description",
+       "label": "Google description",
+       "widget": "text"
+      },
+      {
+       "name": "sections",
+       "label": "Sections (drag to reorder)",
+       "widget": "list",
+       "typeKey": "type",
+       "types": [
+        {
+         "name": "hero",
+         "label": "Hero (top of page)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image"
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string"
+          },
+          {
+           "name": "layout",
+           "label": "Layout",
+           "widget": "select",
+           "options": [
+            "Full-height split",
+            "Contained"
+           ],
+           "default": "Contained"
+          },
+          {
+           "name": "image_side",
+           "label": "Photo side",
+           "widget": "select",
+           "options": [
+            "Right",
+            "Left"
+           ],
+           "default": "Right"
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          },
+          {
+           "name": "stats",
+           "label": "Highlights under buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "none"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Small text",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "cards",
+         "label": "Photo cards",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "button",
+           "label": "Button at top right (optional)",
+           "widget": "object",
+           "required": false,
+           "collapsed": true,
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          },
+          {
+           "name": "items",
+           "label": "Cards",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "image",
+             "label": "Photo",
+             "widget": "image",
+             "required": false
+            },
+            {
+             "name": "alt",
+             "label": "Photo description",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "none"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "price",
+             "label": "Price",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            },
+            {
+             "name": "link_label",
+             "label": "Link text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "gallery",
+         "label": "Photo gallery",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "button",
+           "label": "Button at top right (optional)",
+           "widget": "object",
+           "required": false,
+           "collapsed": true,
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          },
+          {
+           "name": "columns",
+           "label": "Photos per row",
+           "widget": "number",
+           "value_type": "int",
+           "min": 2,
+           "max": 5,
+           "default": 3
+          },
+          {
+           "name": "images",
+           "label": "Photos",
+           "widget": "list",
+           "summary": "{{fields.alt}}",
+           "fields": [
+            {
+             "name": "image",
+             "label": "Photo",
+             "widget": "image"
+            },
+            {
+             "name": "alt",
+             "label": "Photo description",
+             "widget": "string"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "reviews",
+         "label": "Client reviews",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          }
+         ]
+        },
+        {
+         "name": "split",
+         "label": "Photo beside text",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image"
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string"
+          },
+          {
+           "name": "image_side",
+           "label": "Photo side",
+           "widget": "select",
+           "options": [
+            "Left",
+            "Right"
+           ],
+           "default": "Left"
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "features",
+         "label": "Icon list",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "items",
+           "label": "Items",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "sparkle"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "steps",
+         "label": "Numbered steps",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "items",
+           "label": "Steps",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "price_list",
+         "label": "Price list",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "items",
+           "label": "Prices",
+           "widget": "list",
+           "summary": "{{fields.title}} {{fields.price}}",
+           "fields": [
+            {
+             "name": "title",
+             "label": "Service",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Description",
+             "widget": "text",
+             "required": false
+            },
+            {
+             "name": "price",
+             "label": "Price",
+             "widget": "string"
+            },
+            {
+             "name": "button",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Button link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "services",
+         "label": "Services (from your services list)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "classes",
+         "label": "Classes (from your classes list)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image",
+           "required": false
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "faq",
+         "label": "Questions & answers",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "text_columns",
+         "label": "Text columns",
+         "widget": "object",
+         "summary": "Text columns",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "items",
+           "label": "Columns",
+           "widget": "list",
+           "summary": "{{fields.heading}}",
+           "fields": [
+            {
+             "name": "heading",
+             "label": "Heading",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text",
+             "hint": "Leave a blank line between paragraphs. Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "quote",
+         "label": "Quote",
+         "widget": "object",
+         "summary": "{{fields.by}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "text",
+           "label": "Quote",
+           "widget": "text"
+          },
+          {
+           "name": "by",
+           "label": "Who said it",
+           "widget": "string",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "cta",
+         "label": "Call to action band",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "bridal_form",
+         "label": "Bridal enquiry form",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "contact_form",
+         "label": "Contact form",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "services",
+     "label": "Services & classes",
+     "file": "src/content/services.json",
+     "fields": [
+      {
+       "name": "title",
+       "label": "Browser tab title",
+       "widget": "string"
+      },
+      {
+       "name": "description",
+       "label": "Google description",
+       "widget": "text"
+      },
+      {
+       "name": "sections",
+       "label": "Sections (drag to reorder)",
+       "widget": "list",
+       "typeKey": "type",
+       "types": [
+        {
+         "name": "hero",
+         "label": "Hero (top of page)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image"
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string"
+          },
+          {
+           "name": "layout",
+           "label": "Layout",
+           "widget": "select",
+           "options": [
+            "Full-height split",
+            "Contained"
+           ],
+           "default": "Contained"
+          },
+          {
+           "name": "image_side",
+           "label": "Photo side",
+           "widget": "select",
+           "options": [
+            "Right",
+            "Left"
+           ],
+           "default": "Right"
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          },
+          {
+           "name": "stats",
+           "label": "Highlights under buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "none"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Small text",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "cards",
+         "label": "Photo cards",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "button",
+           "label": "Button at top right (optional)",
+           "widget": "object",
+           "required": false,
+           "collapsed": true,
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          },
+          {
+           "name": "items",
+           "label": "Cards",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "image",
+             "label": "Photo",
+             "widget": "image",
+             "required": false
+            },
+            {
+             "name": "alt",
+             "label": "Photo description",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "none"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "price",
+             "label": "Price",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            },
+            {
+             "name": "link_label",
+             "label": "Link text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "gallery",
+         "label": "Photo gallery",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "button",
+           "label": "Button at top right (optional)",
+           "widget": "object",
+           "required": false,
+           "collapsed": true,
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          },
+          {
+           "name": "columns",
+           "label": "Photos per row",
+           "widget": "number",
+           "value_type": "int",
+           "min": 2,
+           "max": 5,
+           "default": 3
+          },
+          {
+           "name": "images",
+           "label": "Photos",
+           "widget": "list",
+           "summary": "{{fields.alt}}",
+           "fields": [
+            {
+             "name": "image",
+             "label": "Photo",
+             "widget": "image"
+            },
+            {
+             "name": "alt",
+             "label": "Photo description",
+             "widget": "string"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "reviews",
+         "label": "Client reviews",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          }
+         ]
+        },
+        {
+         "name": "split",
+         "label": "Photo beside text",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image"
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string"
+          },
+          {
+           "name": "image_side",
+           "label": "Photo side",
+           "widget": "select",
+           "options": [
+            "Left",
+            "Right"
+           ],
+           "default": "Left"
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "features",
+         "label": "Icon list",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "items",
+           "label": "Items",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "sparkle"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "steps",
+         "label": "Numbered steps",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "items",
+           "label": "Steps",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "price_list",
+         "label": "Price list",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "items",
+           "label": "Prices",
+           "widget": "list",
+           "summary": "{{fields.title}} {{fields.price}}",
+           "fields": [
+            {
+             "name": "title",
+             "label": "Service",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Description",
+             "widget": "text",
+             "required": false
+            },
+            {
+             "name": "price",
+             "label": "Price",
+             "widget": "string"
+            },
+            {
+             "name": "button",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Button link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "services",
+         "label": "Services (from your services list)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "classes",
+         "label": "Classes (from your classes list)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image",
+           "required": false
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "faq",
+         "label": "Questions & answers",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "text_columns",
+         "label": "Text columns",
+         "widget": "object",
+         "summary": "Text columns",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "items",
+           "label": "Columns",
+           "widget": "list",
+           "summary": "{{fields.heading}}",
+           "fields": [
+            {
+             "name": "heading",
+             "label": "Heading",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text",
+             "hint": "Leave a blank line between paragraphs. Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "quote",
+         "label": "Quote",
+         "widget": "object",
+         "summary": "{{fields.by}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "text",
+           "label": "Quote",
+           "widget": "text"
+          },
+          {
+           "name": "by",
+           "label": "Who said it",
+           "widget": "string",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "cta",
+         "label": "Call to action band",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "bridal_form",
+         "label": "Bridal enquiry form",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "contact_form",
+         "label": "Contact form",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "about",
+     "label": "About",
+     "file": "src/content/about.json",
+     "fields": [
+      {
+       "name": "title",
+       "label": "Browser tab title",
+       "widget": "string"
+      },
+      {
+       "name": "description",
+       "label": "Google description",
+       "widget": "text"
+      },
+      {
+       "name": "sections",
+       "label": "Sections (drag to reorder)",
+       "widget": "list",
+       "typeKey": "type",
+       "types": [
+        {
+         "name": "hero",
+         "label": "Hero (top of page)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image"
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string"
+          },
+          {
+           "name": "layout",
+           "label": "Layout",
+           "widget": "select",
+           "options": [
+            "Full-height split",
+            "Contained"
+           ],
+           "default": "Contained"
+          },
+          {
+           "name": "image_side",
+           "label": "Photo side",
+           "widget": "select",
+           "options": [
+            "Right",
+            "Left"
+           ],
+           "default": "Right"
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          },
+          {
+           "name": "stats",
+           "label": "Highlights under buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "none"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Small text",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "cards",
+         "label": "Photo cards",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "button",
+           "label": "Button at top right (optional)",
+           "widget": "object",
+           "required": false,
+           "collapsed": true,
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          },
+          {
+           "name": "items",
+           "label": "Cards",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "image",
+             "label": "Photo",
+             "widget": "image",
+             "required": false
+            },
+            {
+             "name": "alt",
+             "label": "Photo description",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "none"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "price",
+             "label": "Price",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            },
+            {
+             "name": "link_label",
+             "label": "Link text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "gallery",
+         "label": "Photo gallery",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "button",
+           "label": "Button at top right (optional)",
+           "widget": "object",
+           "required": false,
+           "collapsed": true,
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          },
+          {
+           "name": "columns",
+           "label": "Photos per row",
+           "widget": "number",
+           "value_type": "int",
+           "min": 2,
+           "max": 5,
+           "default": 3
+          },
+          {
+           "name": "images",
+           "label": "Photos",
+           "widget": "list",
+           "summary": "{{fields.alt}}",
+           "fields": [
+            {
+             "name": "image",
+             "label": "Photo",
+             "widget": "image"
+            },
+            {
+             "name": "alt",
+             "label": "Photo description",
+             "widget": "string"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "reviews",
+         "label": "Client reviews",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          }
+         ]
+        },
+        {
+         "name": "split",
+         "label": "Photo beside text",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image"
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string"
+          },
+          {
+           "name": "image_side",
+           "label": "Photo side",
+           "widget": "select",
+           "options": [
+            "Left",
+            "Right"
+           ],
+           "default": "Left"
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "features",
+         "label": "Icon list",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "items",
+           "label": "Items",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "sparkle"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "steps",
+         "label": "Numbered steps",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "items",
+           "label": "Steps",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "price_list",
+         "label": "Price list",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "items",
+           "label": "Prices",
+           "widget": "list",
+           "summary": "{{fields.title}} {{fields.price}}",
+           "fields": [
+            {
+             "name": "title",
+             "label": "Service",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Description",
+             "widget": "text",
+             "required": false
+            },
+            {
+             "name": "price",
+             "label": "Price",
+             "widget": "string"
+            },
+            {
+             "name": "button",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Button link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "services",
+         "label": "Services (from your services list)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "classes",
+         "label": "Classes (from your classes list)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image",
+           "required": false
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "faq",
+         "label": "Questions & answers",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "text_columns",
+         "label": "Text columns",
+         "widget": "object",
+         "summary": "Text columns",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "items",
+           "label": "Columns",
+           "widget": "list",
+           "summary": "{{fields.heading}}",
+           "fields": [
+            {
+             "name": "heading",
+             "label": "Heading",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text",
+             "hint": "Leave a blank line between paragraphs. Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "quote",
+         "label": "Quote",
+         "widget": "object",
+         "summary": "{{fields.by}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "text",
+           "label": "Quote",
+           "widget": "text"
+          },
+          {
+           "name": "by",
+           "label": "Who said it",
+           "widget": "string",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "cta",
+         "label": "Call to action band",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "bridal_form",
+         "label": "Bridal enquiry form",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "contact_form",
+         "label": "Contact form",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "contact",
+     "label": "Contact",
+     "file": "src/content/contact.json",
+     "fields": [
+      {
+       "name": "title",
+       "label": "Browser tab title",
+       "widget": "string"
+      },
+      {
+       "name": "description",
+       "label": "Google description",
+       "widget": "text"
+      },
+      {
+       "name": "sections",
+       "label": "Sections (drag to reorder)",
+       "widget": "list",
+       "typeKey": "type",
+       "types": [
+        {
+         "name": "hero",
+         "label": "Hero (top of page)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image"
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string"
+          },
+          {
+           "name": "layout",
+           "label": "Layout",
+           "widget": "select",
+           "options": [
+            "Full-height split",
+            "Contained"
+           ],
+           "default": "Contained"
+          },
+          {
+           "name": "image_side",
+           "label": "Photo side",
+           "widget": "select",
+           "options": [
+            "Right",
+            "Left"
+           ],
+           "default": "Right"
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          },
+          {
+           "name": "stats",
+           "label": "Highlights under buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "none"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Small text",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "cards",
+         "label": "Photo cards",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "button",
+           "label": "Button at top right (optional)",
+           "widget": "object",
+           "required": false,
+           "collapsed": true,
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          },
+          {
+           "name": "items",
+           "label": "Cards",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "image",
+             "label": "Photo",
+             "widget": "image",
+             "required": false
+            },
+            {
+             "name": "alt",
+             "label": "Photo description",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "none"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "price",
+             "label": "Price",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            },
+            {
+             "name": "link_label",
+             "label": "Link text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "gallery",
+         "label": "Photo gallery",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "button",
+           "label": "Button at top right (optional)",
+           "widget": "object",
+           "required": false,
+           "collapsed": true,
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          },
+          {
+           "name": "columns",
+           "label": "Photos per row",
+           "widget": "number",
+           "value_type": "int",
+           "min": 2,
+           "max": 5,
+           "default": 3
+          },
+          {
+           "name": "images",
+           "label": "Photos",
+           "widget": "list",
+           "summary": "{{fields.alt}}",
+           "fields": [
+            {
+             "name": "image",
+             "label": "Photo",
+             "widget": "image"
+            },
+            {
+             "name": "alt",
+             "label": "Photo description",
+             "widget": "string"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "reviews",
+         "label": "Client reviews",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          }
+         ]
+        },
+        {
+         "name": "split",
+         "label": "Photo beside text",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image"
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string"
+          },
+          {
+           "name": "image_side",
+           "label": "Photo side",
+           "widget": "select",
+           "options": [
+            "Left",
+            "Right"
+           ],
+           "default": "Left"
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "features",
+         "label": "Icon list",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "items",
+           "label": "Items",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "icon",
+             "label": "Icon",
+             "widget": "select",
+             "options": [
+              "none",
+              "sparkle",
+              "heart",
+              "brush",
+              "palette",
+              "calendar",
+              "clock",
+              "map-pin",
+              "car",
+              "gift",
+              "star",
+              "camera",
+              "users",
+              "check",
+              "home",
+              "mail",
+              "phone",
+              "crown",
+              "diamond"
+             ],
+             "default": "sparkle"
+            },
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "steps",
+         "label": "Numbered steps",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "items",
+           "label": "Steps",
+           "widget": "list",
+           "summary": "{{fields.title}}",
+           "fields": [
+            {
+             "name": "title",
+             "label": "Title",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "price_list",
+         "label": "Price list",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "items",
+           "label": "Prices",
+           "widget": "list",
+           "summary": "{{fields.title}} {{fields.price}}",
+           "fields": [
+            {
+             "name": "title",
+             "label": "Service",
+             "widget": "string"
+            },
+            {
+             "name": "text",
+             "label": "Description",
+             "widget": "text",
+             "required": false
+            },
+            {
+             "name": "price",
+             "label": "Price",
+             "widget": "string"
+            },
+            {
+             "name": "button",
+             "label": "Button text",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "link",
+             "label": "Button link",
+             "widget": "string",
+             "required": false
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "services",
+         "label": "Services (from your services list)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "classes",
+         "label": "Classes (from your classes list)",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "image",
+           "label": "Photo",
+           "widget": "image",
+           "required": false
+          },
+          {
+           "name": "image_alt",
+           "label": "Photo description",
+           "widget": "string",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "faq",
+         "label": "Questions & answers",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "text_columns",
+         "label": "Text columns",
+         "widget": "object",
+         "summary": "Text columns",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "items",
+           "label": "Columns",
+           "widget": "list",
+           "summary": "{{fields.heading}}",
+           "fields": [
+            {
+             "name": "heading",
+             "label": "Heading",
+             "widget": "string",
+             "required": false
+            },
+            {
+             "name": "text",
+             "label": "Text",
+             "widget": "text",
+             "hint": "Leave a blank line between paragraphs. Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "quote",
+         "label": "Quote",
+         "widget": "object",
+         "summary": "{{fields.by}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "text",
+           "label": "Quote",
+           "widget": "text"
+          },
+          {
+           "name": "by",
+           "label": "Who said it",
+           "widget": "string",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "cta",
+         "label": "Call to action band",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          },
+          {
+           "name": "buttons",
+           "label": "Buttons",
+           "widget": "list",
+           "required": false,
+           "summary": "{{fields.label}}",
+           "fields": [
+            {
+             "name": "label",
+             "label": "Button text",
+             "widget": "string"
+            },
+            {
+             "name": "link",
+             "label": "Link",
+             "widget": "string",
+             "hint": "A page like bridal.html, a section like #enquire, a full web address, or {booking} for your booking page"
+            },
+            {
+             "name": "style",
+             "label": "Style",
+             "widget": "select",
+             "options": [
+              "Solid",
+              "Outline"
+             ],
+             "default": "Solid"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "bridal_form",
+         "label": "Bridal enquiry form",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "kicker",
+           "label": "Small label above heading",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        },
+        {
+         "name": "contact_form",
+         "label": "Contact form",
+         "widget": "object",
+         "summary": "{{fields.heading}}",
+         "fields": [
+          {
+           "name": "show",
+           "label": "Show this section",
+           "widget": "boolean",
+           "default": true
+          },
+          {
+           "name": "background",
+           "label": "Background",
+           "widget": "select",
+           "options": [
+            "Default",
+            "Alt",
+            "Panel",
+            "Dark"
+           ],
+           "default": "Default"
+          },
+          {
+           "name": "anchor",
+           "label": "Link name (optional, e.g. enquire)",
+           "widget": "string",
+           "required": false
+          },
+          {
+           "name": "heading",
+           "label": "Heading",
+           "widget": "string",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html)."
+          },
+          {
+           "name": "text",
+           "label": "Text",
+           "widget": "text",
+           "hint": "Tip: put *stars* around a word to make it italic, and write links as [text](page.html).",
+           "required": false
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "editor": {
+  "preview": false
+ }
+}

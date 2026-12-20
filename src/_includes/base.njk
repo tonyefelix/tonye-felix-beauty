@@ -1,0 +1,68 @@
+{%- set pg = pages[pageKey] -%}
+{%- set s = settings -%}
+{%- set hf = fonts.heading | selectattr("name", "equalto", s.heading_font) | first -%}
+{%- set bf = fonts.body | selectattr("name", "equalto", s.body_font) | first -%}
+{%- set hf = hf or fonts.heading[0] -%}{%- set bf = bf or fonts.body[0] -%}
+{%- from "sections.njk" import render -%}
+<!DOCTYPE html>
+<html lang="en"{% if s.default_theme == "Light" %} data-site-default="light"{% elif s.default_theme == "Dark" %} data-site-default="dark"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pg.title }}</title>
+<meta name="claude:search" content="Website for Tonye Felix Beauty, a bridal and event makeup artist in Edmonton. Visitors browse services and prices, see recent work, read reviews, book appointments, join the mailing list and send a bridal enquiry. Soft beige pages with chocolate brown accents and an editorial serif.">
+<meta name="description" content="{{ pg.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ hf.name | fontParam }}{% if hf.spec %}:{{ hf.spec }}{% endif %}{% if bf.name != hf.name %}&family={{ bf.name | fontParam }}:{{ bf.spec }}{% endif %}&display=swap">
+<style>
+:root{
+--serif:"{{ hf.name }}",{{ hf.fallback | safe }};--sans:"{{ bf.name }}",{{ bf.fallback | safe }};
+--body:{{ s.body_size }}px;--hscale:{% if s.heading_size == "Small" %}.86{% elif s.heading_size == "Large" %}1.16{% else %}1{% endif %};
+--space:{{ s.section_spacing }}px;--btn-r:{% if s.button_shape == "Square" %}0{% elif s.button_shape == "Rounded" %}10px{% else %}999px{% endif %};--img-r:{{ s.image_corners }}px;
+--band:{{ s.band_color }};
+{% for k, v in s.colors %}--l-{{ k | slug }}:{{ v }};{% endfor %}
+{% for k, v in s.dark_colors %}--d-{{ k | slug }}:{{ v }};{% endfor %}
+}
+</style>
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem("tfb-theme")||document.documentElement.dataset.siteDefault;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html" aria-label="{{ site.name }} home">{{ site.logo_line1 }} <em>{{ site.logo_line2 }}</em></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+{%- for n in site.nav %}<a href="{{ n.link | link(site) }}"{% if n.link == page.outputPath.split('/').pop() %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor -%}
+{% if s.show_theme_switch %}<div class="theme" role="group" aria-label="Colour theme"><button data-t="light" aria-pressed="false">Light</button><button data-t="dark" aria-pressed="false">Dark</button><button data-t="auto" aria-pressed="false">Auto</button></div>{% endif %}
+<a class="btn" href="{{ site.header_button.link | link(site) }}">{{ site.header_button.label }}</a>
+</nav>
+</div></header>
+<main>
+{% for sec in pg.sections %}{% if sec.show !== false %}{{ render(sec, site, services, classes, reviews, faq, icons) }}{% endif %}{% endfor %}
+</main>
+{% if site.newsletter.show %}
+<section class="news" aria-labelledby="nl"><div class="wrap">
+<div><h2 id="nl">{{ site.newsletter.heading | md | safe }}</h2><p>{{ site.newsletter.text | md | safe }}</p></div>
+<form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="company" class="nform">
+<input type="hidden" name="form-name" value="newsletter">
+<label class="hp">Company <input name="company" id="n-company" tabindex="-1" autocomplete="off"></label>
+<label>First name <input name="first-name" id="n-name" autocomplete="given-name" required></label>
+<label>Email <input type="email" name="email" id="n-email" autocomplete="email" required></label>
+<label class="chk full"><input type="checkbox" name="consent" value="yes" id="n-consent" required> {{ site.newsletter.consent }}</label>
+<div class="full"><button class="btn" type="submit">{{ site.newsletter.button }}</button></div>
+<p class="sent" role="status"></p>
+</form></div></section>
+{% endif %}
+<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="index.html">{{ site.logo_line1 }} <em>{{ site.logo_line2 }}</em></a><p style="margin-top:18px;max-width:34ch">{{ site.tagline }}</p></div>
+<div><h3>Explore</h3><ul>{% for n in site.nav %}{% if not loop.first %}<li><a href="{{ n.link | link(site) }}">{{ n.label }}</a></li>{% endif %}{% endfor %}</ul></div>
+<div><h3>Book</h3><ul><li><a href="{{ site.booking_link }}">Book an appointment</a></li><li><a href="bridal.html#enquire">Bridal enquiry</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h3>Follow</h3><ul><li><a href="{{ site.instagram }}">Instagram</a></li><li><a href="{{ site.tiktok }}">TikTok</a></li><li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li></ul></div>
+</div>
+<p class="copy">{{ site.footer_note }}</p>
+</div></footer>
+<script src="js/site.js"></script>
+<script type="module">{% raw %}const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})}){% endraw %}</script>
+</body>
+</html>

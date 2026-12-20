@@ -1,0 +1,175 @@
+{
+  "title": "Tonye Felix Beauty | Bridal & event makeup artist in Edmonton",
+  "description": "Bridal and event makeup artist in Edmonton, Alberta. Soft, long-lasting glam for brides, bridal parties, traditional weddings and special occasions.",
+  "sections": [
+    {
+      "type": "hero",
+      "show": true,
+      "background": "Default",
+      "kicker": "Bridal & event makeup artist · Edmonton, Alberta",
+      "heading": "Makeup tailored to your *unique* style",
+      "text": "Soft, timeless glam for brides, bridal parties, traditional weddings and every special occasion — made to last from your first look to your last dance.",
+      "image": "/images/hero.jpg",
+      "image_alt": "A bride in blue lace having her makeup finished with a brush",
+      "layout": "Full-height split",
+      "image_side": "Right",
+      "buttons": [
+        {
+          "label": "Book an appointment",
+          "link": "{booking}",
+          "style": "Solid"
+        },
+        {
+          "label": "Bridal makeup",
+          "link": "bridal.html",
+          "style": "Outline"
+        }
+      ],
+      "stats": [
+        {
+          "icon": "sparkle",
+          "title": "10+ years",
+          "text": "of makeup artistry"
+        },
+        {
+          "icon": "palette",
+          "title": "Every skin tone",
+          "text": "matched with care"
+        },
+        {
+          "icon": "map-pin",
+          "title": "Studio or on location",
+          "text": "north Edmonton and beyond"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "show": true,
+      "background": "Default",
+      "kicker": "Services",
+      "heading": "Glam for every *moment*",
+      "button": {
+        "label": "All services & prices",
+        "link": "services.html"
+      },
+      "items": [
+        {
+          "image": "/images/veil.jpg",
+          "alt": "Bride in a veil and crystal necklace with soft glam makeup",
+          "title": "Bridal makeup",
+          "price": "from $350",
+          "text": "Your wedding-day look, with an optional trial and a touch-up kit included.",
+          "link_label": "Bridal details →",
+          "link": "bridal.html"
+        },
+        {
+          "image": "/images/pink.jpg",
+          "alt": "Smiling bride in a pink and red robe on her traditional wedding morning",
+          "title": "Traditional weddings",
+          "price": "$350",
+          "text": "Makeup made for traditional ceremony attire, from gele to final photos.",
+          "link_label": "Book traditional →",
+          "link": "https://tonyefelixbeauty.setmore.com/book?step=additional-products&type=service&staff=60d8a3aa-b0cc-4ba8-a021-5d5793e44833&staffSelected=false&products=s7ddf048a77867e5e8e12b5353e80d958f0d3c8e9"
+        },
+        {
+          "image": "/images/guests.jpg",
+          "alt": "Two wedding guests with soft glam makeup",
+          "title": "Bridesmaids & events",
+          "price": "$130",
+          "text": "For your bridal party, parties, photoshoots and special occasions.",
+          "link_label": "See services →",
+          "link": "services.html"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "show": true,
+      "background": "Alt",
+      "kicker": "Portfolio",
+      "heading": "Recent *work*",
+      "columns": 3,
+      "button": {
+        "label": "More on Instagram",
+        "link": "{instagram}"
+      },
+      "images": [
+        {
+          "image": "/images/braids.jpg",
+          "alt": "Bold winged liner and bronze glam"
+        },
+        {
+          "image": "/images/bonnet.jpg",
+          "alt": "Soft peach glam with closed eyes"
+        },
+        {
+          "image": "/images/glam.jpg",
+          "alt": "Client with soft glam eyes and glossy lips"
+        },
+        {
+          "image": "/images/event.jpg",
+          "alt": "Rosy shimmer eyeshadow and glossy lips"
+        },
+        {
+          "image": "/images/robe.jpg",
+          "alt": "Smiling bride in her robe with glowing makeup"
+        },
+        {
+          "image": "/images/traditional.jpg",
+          "alt": "Bride in a red traditional outfit having her gele tied"
+        }
+      ]
+    },
+    {
+      "type": "reviews",
+      "show": true,
+      "background": "Default",
+      "heading": "Kind *words*"
+    },
+    {
+      "type": "split",
+      "show": true,
+      "background": "Alt",
+      "kicker": "About the artist",
+      "heading": "Hi, I'm *Soti*",
+      "text": "Tonye Felix Beauty was founded by makeup artist Sotonye (Soti) Stephanie Oruambo. With over a decade of experience and formal training from MC College, Soti creates clean, camera-ready makeup that stays put — through tears at the altar and hours on the dance floor.",
+      "image": "/images/soti.jpg",
+      "image_alt": "Soti, makeup artist and founder of Tonye Felix Beauty",
+      "image_side": "Left",
+      "buttons": [
+        {
+          "label": "Read the story",
+          "link": "about.html",
+          "style": "Outline"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "show": true,
+      "background": "Default",
+      "heading": "Good to *know*",
+      "text": "Answers to the questions clients ask most. Still wondering about something? [Get in touch](contact.html)."
+    },
+    {
+      "type": "cta",
+      "show": true,
+      "background": "Dark",
+      "heading": "Ready to feel *beautiful?*",
+      "text": "Book your appointment online, or start a bridal enquiry for your wedding day.",
+      "buttons": [
+        {
+          "label": "Book an appointment",
+          "link": "{booking}",
+          "style": "Solid"
+        },
+        {
+          "label": "Bridal enquiry",
+          "link": "bridal.html#enquire",
+          "style": "Outline"
+        }
+      ]
+    }
+  ]
+}

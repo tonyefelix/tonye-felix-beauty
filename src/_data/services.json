@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "name": "Event makeup",
+      "price": "$130",
+      "duration": "1 hour",
+      "text": "Perfect for parties, photoshoots and special occasions.",
+      "image": "/images/event.jpg",
+      "alt": "Rosy shimmer eyeshadow and glossy lips",
+      "link": "https://tonyefelixbeauty.setmore.com/book?step=additional-products&type=service&staff=60d8a3aa-b0cc-4ba8-a021-5d5793e44833&staffSelected=false&products=s7f502b07ff8a6d08793ce7534af11a2e1e9f1e36",
+      "show": true
+    },
+    {
+      "name": "Bridesmaid makeup",
+      "price": "$130",
+      "duration": "1 hour 15 minutes",
+      "text": "Per person, for your wedding party. Travel fee waived for 5 or more bridesmaids.",
+      "image": "/images/bridesmaid.jpg",
+      "alt": "Bridesmaid with soft glam makeup",
+      "link": "https://tonyefelixbeauty.setmore.com/book?step=additional-products&type=service&staff=60d8a3aa-b0cc-4ba8-a021-5d5793e44833&staffSelected=false&products=s7045c37417a4dfbe044e9a297b2a5fe96d625a3d",
+      "show": true
+    },
+    {
+      "name": "Bridal trial",
+      "price": "$150",
+      "duration": "1 hour 30 minutes",
+      "text": "A trial run to perfect your wedding-day look ahead of time.",
+      "image": "/images/robe.jpg",
+      "alt": "Smiling bride in her robe with glowing makeup",
+      "link": "https://tonyefelixbeauty.setmore.com/book?step=additional-products&type=service&staff=60d8a3aa-b0cc-4ba8-a021-5d5793e44833&staffSelected=false&products=sbc5d103ec3e4ebaacc013c8f7e1c74e2e421dcf1",
+      "show": true
+    },
+    {
+      "name": "Bridal makeup",
+      "price": "$350",
+      "duration": "2 hours",
+      "text": "Full wedding-day application for the bride.",
+      "image": "/images/veil.jpg",
+      "alt": "Bride in a veil and crystal necklace",
+      "link": "https://tonyefelixbeauty.setmore.com/book?step=additional-products&type=service&staff=60d8a3aa-b0cc-4ba8-a021-5d5793e44833&staffSelected=false&products=s73b72bf314397d3d880f479fb86ce650414ec38e",
+      "show": true
+    },
+    {
+      "name": "Traditional wedding makeup",
+      "price": "$350",
+      "duration": "2 hours",
+      "text": "Makeup tailored for traditional ceremony attire.",
+      "image": "/images/traditional.jpg",
+      "alt": "Bride in a red traditional outfit having her gele tied",
+      "link": "https://tonyefelixbeauty.setmore.com/book?step=additional-products&type=service&staff=60d8a3aa-b0cc-4ba8-a021-5d5793e44833&staffSelected=false&products=s7ddf048a77867e5e8e12b5353e80d958f0d3c8e9",
+      "show": true
+    },
+    {
+      "name": "Bridal trial + bridal makeup",
+      "price": "$450",
+      "duration": "",
+      "text": "Trial session plus wedding-day application, bundled.",
+      "image": "/images/hero.jpg",
+      "alt": "Bride in blue lace having her makeup finished",
+      "link": "https://tonyefelixbeauty.setmore.com/book?step=additional-products&type=service&staff=60d8a3aa-b0cc-4ba8-a021-5d5793e44833&staffSelected=false&products=sf8f39f02f0fdc7508bae7a054291aa71a194667f",
+      "show": true
+    }
+  ]
+}

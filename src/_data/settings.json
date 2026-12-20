@@ -1,0 +1,30 @@
+{
+  "heading_font": "Newsreader",
+  "body_font": "Jost",
+  "heading_size": "Medium",
+  "body_size": 17,
+  "section_spacing": 88,
+  "button_shape": "Pill",
+  "image_corners": 0,
+  "show_theme_switch": true,
+  "default_theme": "Auto",
+  "colors": {
+    "background": "#F2EFE8",
+    "alt_background": "#EEEBE3",
+    "panel": "#E3D8C8",
+    "text": "#1A1411",
+    "soft_text": "#7A5240",
+    "lines": "#A8927A",
+    "accent": "#4A2C1F"
+  },
+  "dark_colors": {
+    "background": "#1F1510",
+    "alt_background": "#2A1D16",
+    "panel": "#3A2A20",
+    "text": "#F2EFE8",
+    "soft_text": "#D9C4B0",
+    "lines": "#6B5544",
+    "accent": "#E3D8C8"
+  },
+  "band_color": "#4A2C1F"
+}

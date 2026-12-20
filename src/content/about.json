@@ -1,0 +1,67 @@
+{
+  "title": "About Soti | Tonye Felix Beauty",
+  "description": "Meet Sotonye (Soti) Stephanie Oruambo, the makeup artist behind Tonye Felix Beauty in Edmonton.",
+  "sections": [
+    {
+      "type": "hero",
+      "show": true,
+      "background": "Default",
+      "kicker": "About · Founder, Tonye Felix Beauty",
+      "heading": "Sotonye (Soti) Stephanie *Oruambo*",
+      "text": "Tonye Felix Beauty is a bridal and event makeup service based in Edmonton, Alberta, founded by makeup artist Sotonye (Soti) Stephanie Oruambo.",
+      "image": "/images/soti.jpg",
+      "image_alt": "Soti, makeup artist and founder of Tonye Felix Beauty",
+      "layout": "Contained",
+      "image_side": "Right",
+      "buttons": [],
+      "stats": []
+    },
+    {
+      "type": "text_columns",
+      "show": true,
+      "background": "Alt",
+      "items": [
+        {
+          "heading": "",
+          "text": "With over a decade of experience and formal training from the Makeup Artistry Program at MC College (Edmonton, 2021), Soti specializes in bridal makeup, wedding party glam and special occasion looks. Her signature? Makeup that stays put — through tears at the altar and hours on the dance floor.\n\nPrecision and longevity are at the core of every application: clean, camera-ready makeup that photographs beautifully and lasts through hours of celebration."
+        },
+        {
+          "heading": "",
+          "text": "Originally from Nigeria, Soti began developing her craft in secondary school and has since built a career rooted in both self-taught skill and continued professional education. She stays current with industry techniques and trends through ongoing training and events, so every client receives an informed, up-to-date service.\n\nTonye Felix Beauty offers appointments on Edmonton's north side, home service throughout the city, and travel bookings for out-of-province weddings and events."
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "show": true,
+      "background": "Default",
+      "text": "Those who can take things and make them beautiful are able to display honour and live in glory. They receive more value in return for what they present.",
+      "by": "Apostle Dr. Emmanuel Adewusi"
+    },
+    {
+      "type": "reviews",
+      "show": true,
+      "background": "Alt",
+      "heading": "Kind *words*"
+    },
+    {
+      "type": "cta",
+      "show": true,
+      "background": "Dark",
+      "heading": "Ready to feel *beautiful?*",
+      "text": "Book your appointment online, or start a bridal enquiry for your wedding day.",
+      "buttons": [
+        {
+          "label": "Book an appointment",
+          "link": "{booking}",
+          "style": "Solid"
+        },
+        {
+          "label": "Bridal enquiry",
+          "link": "bridal.html#enquire",
+          "style": "Outline"
+        }
+      ]
+    }
+  ]
+}
