@@ -123,8 +123,8 @@ body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicub
 <tr><td class="px" style="padding:0 48px;">
  <p style="margin:-8px 0 12px;text-align:center;font-family:{SANS};font-size:14px;color:{SOFT};">All prices are in Canadian dollars.</p>
  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-  {row('Bridal consultation + bridal makeup', '1 person', money(b))}
-  {row('Bridesmaid makeup', party_label, money(n * each)) if n else ''}
+  {row(e(v.get('bridal_label','Bridal consultation + bridal makeup')), '1 person', money(b))}
+  {row('Bridesmaid &amp; mom makeup', party_label, money(n * each)) if n else ''}
   {row('Bridal touch-up kit', '', 'Included', True)}
   {row('Travel to your location', '', money(t) if t else 'Included', True)}
   <tr><td colspan="2" style="padding:14px 0 0;font-family:{SANS};font-size:18px;font-weight:600;letter-spacing:1px;color:{BROWN};">TOTAL</td>
