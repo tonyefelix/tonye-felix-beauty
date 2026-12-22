@@ -5,7 +5,7 @@ Fill-in values live in SAMPLE below; the automation will pass real values per br
 """
 import html, json, sys
 
-IMAGES = ["logo-band.png", "hero.jpg", "lace-down.png", "exp-strip.jpg",
+IMAGES = ["hero-split.jpg", "lace-down.png", "exp-strip.jpg",
           "i-calendar.png", "i-shield.png", "i-car.png", "i-bag.png", "lace-up.png", "button.png"]
 
 SAMPLE = {
@@ -49,7 +49,7 @@ def build(v, src):
     def heading(word, em, pad="36px 32px 18px"):
         return (f'<tr><td align="center" style="padding:{pad};"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
                 f'<td style="border-bottom:1px solid {LINE};font-size:0;line-height:0;" width="22%">&nbsp;</td>'
-                f'<td align="center" style="padding:0 14px;white-space:nowrap;"><h2 style="{h2}">{word} <em>{em}</em></h2></td>'
+                f'<td align="center" style="padding:0 14px;"><h2 style="{h2}">{word} <em>{em}</em></h2></td>'
                 f'<td style="border-bottom:1px solid {LINE};font-size:0;line-height:0;" width="22%">&nbsp;</td></tr></table></td></tr>')
 
     def row(name, people, amt, bold=False):
@@ -64,7 +64,7 @@ def build(v, src):
              ("i-bag.png", "Your own touch-up kit", "A bridal touch-up kit is included to help you stay fresh through photos, dinner and dancing.")]
     feat_cells = "".join(
         f'<td width="25%" valign="top" align="center" style="padding:6px 8px;{"border-left:1px solid " + LINE + ";" if i else ""}">'
-        f'<img src="{img(ic)}" width="24" height="24" alt="" style="display:block;margin:0 auto 10px;border:0;">'
+        f'<img src="{img(ic)}" width="24" alt="" style="display:block;margin:0 auto 10px;border:0;">'
         f'<p style="margin:0 0 8px;font-family:{SANS};font-size:14px;line-height:19px;font-weight:600;color:{INK};">{ti}</p>'
         f'<p style="margin:0;font-family:{SANS};font-size:13px;line-height:19px;color:{SOFT};">{tx}</p></td>'
         for i, (ic, ti, tx) in enumerate(feats))
@@ -97,22 +97,15 @@ body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicub
  .exp img{{height:auto!important;}}
 }}
 </style></head>
-<body style="margin:0;padding:0;background:#F3ECE6;">
-<div style="display:none;max-height:0;overflow:hidden;">Your personalized bridal beauty proposal from Tonye Felix Beauty.</div>
+<body style="margin:0;padding:0;background:#F3ECE6;-webkit-text-size-adjust:100%;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3ECE6;"><tr><td align="center" style="padding:0;">
 <table role="presentation" class="wrap" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:{IVORY};">
 
 <!-- Hero -->
-<tr><td style="font-size:0;line-height:0;background:#FDFAF7;"><img src="{img('logo-band.png')}" width="600" alt="tonye felix beauty" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>
-<tr><td style="font-size:0;line-height:0;"><img src="{img('hero.jpg')}" width="600" alt="A Tonye Felix Beauty bride in soft glam with a veil and crystal necklace" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>
+<tr><td style="font-size:0;line-height:0;"><img src="{img('hero-split.jpg')}" width="600" alt="tonye felix beauty — Your bridal beauty proposal. Soft, timeless glam, made to last from your first look to your last dance." style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>
 <tr><td style="font-size:0;line-height:0;"><img src="{img('lace-down.png')}" width="600" alt="" style="display:block;width:100%;height:auto;border:0;"></td></tr>
-<tr><td class="px" align="center" style="padding:14px 32px 6px;">
- <h1 style="margin:0 0 22px;font-family:{SERIF};font-weight:400;font-size:42px;line-height:46px;color:{BROWN};">Your bridal beauty <em>proposal</em></h1>
- <p style="margin:0 0 3px;{label}">Prepared for</p><p style="margin:0 0 14px;font-family:{SERIF};font-size:24px;line-height:30px;color:{INK};">{e(v['bride_name'])}</p>
- <p style="margin:0 0 3px;{label}">Wedding date</p><p style="margin:0 0 14px;font-family:{SANS};font-size:16px;color:{INK};">{e(v['wedding_date'])}</p>
- <p style="margin:0 0 3px;{label}">Getting ready at</p><p style="margin:0;font-family:{SANS};font-size:16px;color:{INK};">{e(v['location'])}</p>
- <div style="width:48px;border-top:1px solid #C9AE8A;margin:28px auto 0;font-size:0;line-height:0;">&nbsp;</div>
-</td></tr>
+<tr><td style="padding:14px 18px 4px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="33%" valign="top" align="center" style="padding:0 6px;"><p style="margin:0 0 4px;{label}">Prepared for</p><p style="margin:0;font-family:{SERIF};font-size:18px;line-height:22px;color:{INK};">{e(v['bride_name'])}</p></td><td width="33%" valign="top" align="center" style="padding:0 6px;"><p style="margin:0 0 4px;{label}">Wedding date</p><p style="margin:0;font-family:{SANS};font-size:15px;line-height:22px;color:{INK};">{e(v['wedding_date'])}</p></td><td width="33%" valign="top" align="center" style="padding:0 6px;"><p style="margin:0 0 4px;{label}">Getting ready at</p><p style="margin:0;font-family:{SANS};font-size:15px;line-height:22px;color:{INK};">{e(v['location'])}</p></td></tr></table>
+ <div style="width:48px;border-top:1px solid #C9AE8A;margin:24px auto 0;font-size:0;line-height:0;">&nbsp;</div></td></tr>
 
 <!-- Welcome -->
 <tr><td class="px" align="center" style="padding:20px 48px 8px;">
@@ -160,7 +153,7 @@ body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicub
 {heading('How to say', 'yes')}
 <tr><td class="px" style="padding:0 48px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">{step_rows}</table></td></tr>
 <tr><td align="center" style="padding:28px 32px 8px;">
- <a href="{mail}" style="text-decoration:none;"><img src="{img('button.png')}" width="300" height="58" alt="Reserve my date" style="display:block;margin:0 auto;width:300px;max-width:100%;height:auto;border:0;"></a>
+ <a href="{mail}" style="text-decoration:none;"><img src="{img('button.png')}" width="300" alt="Reserve my date" style="display:block;margin:0 auto;width:300px;max-width:100%;height:auto;border:0;"></a>
 </td></tr>
 
 <!-- Footer -->
