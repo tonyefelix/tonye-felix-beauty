@@ -38,8 +38,10 @@ def money(x):
 
 def build(v, src):
     e = lambda s: html.escape(str(s))
-    b, n, each, t = v["bridal_price"], v["bridesmaids"], v["bridesmaid_price"], v["travel_fee"]
-    total = b + n * each + t
+    items = v.get("bride_items") or ([[v.get("bridal_label", "Bridal consultation + bridal makeup"), v["bridal_price"]]] if v.get("bridal_price") else [])
+    b = sum(p for _, p in items)
+    n, each, t = v["bridesmaids"], v["bridesmaid_price"], v["travel_fee"]
+    total = b + n * each + (t or 0)
     bdep, pdep = round(b * 0.3, 2), n * 20
     due, bal = bdep + pdep, total - bdep - pdep
     img = lambda name: src(name)
@@ -123,11 +125,11 @@ body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicub
 <tr><td class="px" style="padding:0 48px;">
  <p style="margin:-8px 0 12px;text-align:center;font-family:{SANS};font-size:14px;color:{SOFT};">All prices are in Canadian dollars.</p>
  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-  {row(e(v.get('bridal_label','Bridal consultation + bridal makeup')), '1 person', money(b))}
+  {''.join(row(e(l), '1 person', money(p)) for l, p in items)}
   {row('Bridesmaid &amp; mom makeup', party_label, money(n * each)) if n else ''}
-  {row('Bridal touch-up kit', '', 'Included', True)}
-  {row('Travel to your location', '', money(t) if t else 'Included', True)}
-  <tr><td colspan="2" style="padding:14px 0 0;font-family:{SANS};font-size:18px;font-weight:600;letter-spacing:1px;color:{BROWN};">TOTAL</td>
+  {row('Bridal touch-up kit', '', 'Included', True) if items else ''}
+  {row('Travel to your location', '', ('To be confirmed' if t is None else (money(t) if t else 'Included')), True)}
+  <tr><td colspan="2" style="padding:14px 0 0;font-family:{SANS};font-size:18px;font-weight:600;letter-spacing:1px;color:{BROWN};">TOTAL{" <span style='font-size:13px;font-weight:400;letter-spacing:0;'>(plus travel)</span>" if t is None else ""}</td>
   <td align="right" style="padding:14px 0 0;font-family:{SERIF};font-size:30px;color:{BROWN};">{money(total)}</td></tr>
  </table>
 </td></tr>
@@ -137,12 +139,12 @@ body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicub
 <tr><td class="px" style="padding:0 24px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BLUSH};"><tr><td class="px" style="padding:18px 64px 22px;">
  <h2 style="{h2}text-align:center;margin-bottom:14px;">To reserve your date</h2>
  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:{SANS};font-size:15px;color:{INK};">
-  <tr><td style="padding:4px 0;">Bride&rsquo;s deposit (30% of bridal services)</td><td align="right">{money(bdep)}</td></tr>
+  {f'<tr><td style="padding:4px 0;">Bride&rsquo;s deposit (30% of bridal services)</td><td align="right">{money(bdep)}</td></tr>' if items else ''}
   <tr><td style="padding:4px 0 12px;border-bottom:1px solid #D9B9AD;">Bridal party deposit ($20 per person)</td><td align="right" style="padding-bottom:12px;border-bottom:1px solid #D9B9AD;">{money(pdep)}</td></tr>
   <tr><td style="padding:12px 0 4px;font-size:17px;font-weight:600;color:{BROWN};">DUE NOW</td><td align="right" style="padding:12px 0 4px;font-size:17px;font-weight:600;color:{BROWN};">{money(due)}</td></tr>
-  <tr><td style="padding:4px 0;font-weight:600;">Balance due by {e(v['balance_due'])}</td><td align="right" style="font-weight:600;">{money(bal)}</td></tr>
+  <tr><td style="padding:4px 0;font-weight:600;">Balance due on your wedding day</td><td align="right" style="font-weight:600;">{money(bal)}{' + travel' if t is None else ''}</td></tr>
  </table>
- <p style="margin:14px 0 0;text-align:center;font-family:{SANS};font-style:italic;font-size:13px;line-height:19px;color:{SOFT};">Deposits are non-refundable and go toward your total. This proposal is valid until {e(v['valid_until'])}.</p>
+ <p style="margin:14px 0 0;text-align:center;font-family:{SANS};font-style:italic;font-size:13px;line-height:19px;color:{SOFT};">{e(v['travel_note']) + ' ' if t is None and v.get('travel_note') else ''}Deposits are non-refundable and go toward your total; the balance is paid on your wedding day. This proposal is valid until {e(v['valid_until'])}.</p>
 </td></tr></table></td></tr>
 
 <!-- Reviews -->
