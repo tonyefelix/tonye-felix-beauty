@@ -5,8 +5,8 @@ Fill-in values live in SAMPLE below; the automation will pass real values per br
 """
 import html, json, sys
 
-IMAGES = ["logo.png", "hero.jpg", "lace-down.png", "exp-strip.jpg",
-          "i-calendar.png", "i-shield.png", "i-car.png", "i-bag.png", "lace-up.png"]
+IMAGES = ["logo-band.png", "hero.jpg", "lace-down.png", "exp-strip.jpg",
+          "i-calendar.png", "i-shield.png", "i-car.png", "i-bag.png", "lace-up.png", "button.png"]
 
 SAMPLE = {
     "bride_name": "[Bride\u2019s name]",
@@ -63,16 +63,16 @@ def build(v, src):
              ("i-car.png", "Makeup that comes to you", "On-location service at your getting-ready location, with early starts available."),
              ("i-bag.png", "Your own touch-up kit", "A bridal touch-up kit is included to help you stay fresh through photos, dinner and dancing.")]
     feat_cells = "".join(
-        f'<td class="stack" width="25%" valign="top" align="center" style="padding:6px 10px;{"border-left:1px solid " + LINE + ";" if i else ""}">'
-        f'<img src="{img(ic)}" width="24" height="24" alt="" style="display:block;margin:0 auto 10px;border:0;">'
-        f'<p style="margin:0 0 8px;font-family:{SANS};font-size:14px;line-height:19px;font-weight:600;color:{INK};">{ti}</p>'
-        f'<p style="margin:0;font-family:{SANS};font-size:13px;line-height:19px;color:{SOFT};">{tx}</p></td>'
-        for i, (ic, ti, tx) in enumerate(feats))
+        f'<div style="display:inline-block;width:100%;max-width:270px;vertical-align:top;text-align:center;">'
+        f'<div style="padding:14px 16px;"><img src="{img(ic)}" width="24" height="24" alt="" style="display:block;margin:0 auto 10px;border:0;">'
+        f'<p style="margin:0 0 6px;font-family:{SANS};font-size:15px;line-height:20px;font-weight:600;color:{INK};">{ti}</p>'
+        f'<p style="margin:0;font-family:{SANS};font-size:14px;line-height:20px;color:{SOFT};">{tx}</p></div></div>'
+        for (ic, ti, tx) in feats)
     reviews = "".join(
-        f'<td class="stack" width="50%" valign="top" style="padding:0 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{CREAM};border-radius:12px;"><tr><td align="center" style="padding:20px 20px 18px;">'
+        f'<div style="display:inline-block;width:100%;max-width:272px;vertical-align:top;"><div style="margin:6px;background:{CREAM};border-radius:12px;padding:20px 20px 18px;text-align:center;">'
         f'<p style="margin:0 0 6px;font-family:{SERIF};font-size:30px;line-height:20px;color:#C9AE8A;">&ldquo;</p>'
         f'<p style="margin:0 0 10px;font-family:{SERIF};font-style:italic;font-size:16px;line-height:24px;color:{INK};">{e(r["text"])}</p>'
-        f'<p style="margin:0;font-family:{SANS};font-size:13px;color:{SOFT};">&mdash; {e(r["name"])}</p></td></tr></table></td>'
+        f'<p style="margin:0;font-family:{SANS};font-size:13px;color:{SOFT};">&mdash; {e(r["name"])}</p></div></div>'
         for r in v["reviews"][:2])
     steps = [("Tell us you\u2019re in", "Reply to this proposal by email or Instagram DM, with any changes you\u2019d like."),
              ("Sign your bridal agreement", "It sets out times, services and payments."),
@@ -87,9 +87,8 @@ def build(v, src):
 
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
+<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only">
 <title>Your bridal beauty proposal</title>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicubic;}}
 @media only screen and (max-width:620px){{
@@ -100,22 +99,20 @@ body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicub
 </style></head>
 <body style="margin:0;padding:0;background:#F3ECE6;">
 <div style="display:none;max-height:0;overflow:hidden;">Your personalized bridal beauty proposal from Tonye Felix Beauty.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3ECE6;"><tr><td align="center" style="padding:24px 8px;">
-<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" style="width:600px;background:{IVORY};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3ECE6;"><tr><td align="center" style="padding:0;">
+<table role="presentation" class="wrap" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:{IVORY};">
 
 <!-- Hero -->
-<tr><td style="background:#F8EFE9;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td class="stack hero-text" width="270" valign="top" style="padding:0 18px 30px 32px;background:#F8EFE9;">
- <img src="{img('logo.png')}" width="150" alt="tonye felix beauty" style="display:block;margin:40px 0 18px;border:0;width:150px;height:auto;">
- <div style="width:48px;border-top:1px solid #C9AE8A;margin:0 0 22px;"></div>
- <h1 style="margin:0 0 22px;font-family:{SERIF};font-weight:400;font-size:40px;line-height:44px;color:{BROWN};">Your bridal beauty <em>proposal</em></h1>
- <p style="margin:0 0 3px;{label}">Prepared for</p><p style="margin:0 0 14px;font-family:{SANS};font-size:16px;font-weight:600;color:{INK};">{e(v['bride_name'])}</p>
- <p style="margin:0 0 3px;{label}">Wedding date</p><p style="margin:0 0 14px;font-family:{SANS};font-size:15px;color:{INK};">{e(v['wedding_date'])}</p>
- <p style="margin:0 0 3px;{label}">Getting ready at</p><p style="margin:0;font-family:{SANS};font-size:15px;color:{INK};">{e(v['location'])}</p>
-</td>
-<td class="stack hero-img" width="330" valign="top" style="padding:0;"><img src="{img('hero.jpg')}" width="330" height="454" alt="A Tonye Felix Beauty bride in soft glam with a veil and crystal necklace" style="display:block;width:330px;height:454px;object-fit:cover;border:0;"></td>
-</tr></table></td></tr>
+<tr><td style="font-size:0;line-height:0;background:#FDFAF7;"><img src="{img('logo-band.png')}" width="600" alt="tonye felix beauty" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>
+<tr><td style="font-size:0;line-height:0;"><img src="{img('hero.jpg')}" width="600" alt="A Tonye Felix Beauty bride in soft glam with a veil and crystal necklace" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>
 <tr><td style="font-size:0;line-height:0;"><img src="{img('lace-down.png')}" width="600" alt="" style="display:block;width:100%;height:auto;border:0;"></td></tr>
+<tr><td class="px" align="center" style="padding:14px 32px 6px;">
+ <h1 style="margin:0 0 22px;font-family:{SERIF};font-weight:400;font-size:42px;line-height:46px;color:{BROWN};">Your bridal beauty <em>proposal</em></h1>
+ <p style="margin:0 0 3px;{label}">Prepared for</p><p style="margin:0 0 14px;font-family:{SERIF};font-size:24px;line-height:30px;color:{INK};">{e(v['bride_name'])}</p>
+ <p style="margin:0 0 3px;{label}">Wedding date</p><p style="margin:0 0 14px;font-family:{SANS};font-size:16px;color:{INK};">{e(v['wedding_date'])}</p>
+ <p style="margin:0 0 3px;{label}">Getting ready at</p><p style="margin:0;font-family:{SANS};font-size:16px;color:{INK};">{e(v['location'])}</p>
+ <div style="width:48px;border-top:1px solid #C9AE8A;margin:28px auto 0;font-size:0;line-height:0;">&nbsp;</div>
+</td></tr>
 
 <!-- Welcome -->
 <tr><td class="px" align="center" style="padding:20px 48px 8px;">
@@ -126,7 +123,7 @@ body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicub
 <!-- Experience -->
 {heading('Your', 'experience')}
 <tr><td class="px" style="padding:0 24px;"><img src="{img('exp-strip.jpg')}" width="552" alt="Three Tonye Felix Beauty clients: a smiling bride in her robe, two wedding guests in soft glam, and a bride in blue lace" style="display:block;width:100%;height:auto;border:0;"></td></tr>
-<tr><td class="px" style="padding:22px 18px 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>{feat_cells}</tr></table></td></tr>
+<tr><td align="center" style="padding:16px 12px 0;font-size:0;">{feat_cells}</td></tr>
 
 <!-- Investment -->
 {heading('Your', 'investment')}
@@ -157,14 +154,13 @@ body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicub
 
 <!-- Reviews -->
 {heading('Kind', 'words')}
-<tr><td class="px" style="padding:0 16px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>{reviews}</tr></table></td></tr>
+<tr><td align="center" style="padding:0 18px;font-size:0;">{reviews}</td></tr>
 
 <!-- Steps -->
 {heading('How to say', 'yes')}
 <tr><td class="px" style="padding:0 48px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">{step_rows}</table></td></tr>
 <tr><td align="center" style="padding:28px 32px 8px;">
- <table role="presentation" cellpadding="0" cellspacing="0"><tr><td align="center" style="background:{BROWN};border-radius:10px;">
- <a href="{mail}" style="display:inline-block;padding:15px 54px;font-family:{SERIF};font-size:22px;color:#FDFAF7;text-decoration:none;">Reserve my date</a></td></tr></table>
+ <a href="{mail}" style="text-decoration:none;"><img src="{img('button.png')}" width="300" height="58" alt="Reserve my date" style="display:block;margin:0 auto;width:300px;max-width:100%;height:auto;border:0;"></a>
 </td></tr>
 
 <!-- Footer -->
