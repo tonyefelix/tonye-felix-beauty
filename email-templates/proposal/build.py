@@ -28,6 +28,7 @@ SAMPLE = {
 }
 
 BROWN, SOFT, INK, LINE, IVORY, BLUSH, CREAM = "#4A2C1F", "#7A5240", "#1A1411", "#E3D3BF", "#FDFAF7", "#F8E4DE", "#F6EFE8"
+AGREEMENT_PAGE = "bridal-agreement-34458e8f.html"
 SERIF = "'Newsreader', Georgia, 'Times New Roman', serif"
 SANS = "'Jost', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 
@@ -85,7 +86,11 @@ def build(v, src):
         f'<td style="padding:7px 0;font-family:{SANS};font-size:15px;line-height:22px;color:{INK};"><b>{a}</b> &mdash; {c}</td></tr>'
         for i, (a, c) in enumerate(steps, 1))
     party_label = f"{n} {'person' if n == 1 else 'people'} &times; {money(each)}"
-    mail = f"mailto:{v['email']}?subject={html.escape('Reserve my date: ' + str(v['bride_name']), quote=True)}"
+    import base64
+    payload = {"n": v["bride_name"], "d": v["wedding_date"], "l": v["location"], "i": items, "b": n, "e": each,
+               "t": t, "tot": total, "dep": due, "bal": bal, "m": v.get("bride_email", "")}
+    token = base64.urlsafe_b64encode(json.dumps(payload, separators=(",", ":")).encode()).decode().rstrip("=")
+    mail = html.escape(f"https://{v['website']}/{AGREEMENT_PAGE}?p={token}", quote=True)
 
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

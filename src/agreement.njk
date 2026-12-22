@@ -1,0 +1,163 @@
+---
+permalink: bridal-agreement-34458e8f.html
+pageKey: agreement
+layout: base.njk
+minimal: true
+eleventyExcludeFromCollections: true
+---
+<style>
+.ag-head{display:flex;justify-content:center;padding:28px 24px 8px}
+.ag-lace{height:46px;background:url(/images/lace-down.png) repeat-x 0 0/600px 46px;opacity:.9}
+.ag{max-width:780px;margin:0 auto;padding:24px 24px 72px}
+.ag h1{font-size:calc(44px*var(--hscale));line-height:1.1;margin:8px 0 14px}
+.ag .lede{max-width:60ch}
+.summary{background:var(--panel);padding:28px 30px;margin:34px 0 8px}
+.summary h2{font-size:calc(26px*var(--hscale));margin:0 0 16px}
+.sum-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.sum-meta p{margin:0}.sum-meta .k{font:500 11px var(--sans);letter-spacing:2px;text-transform:uppercase;color:var(--soft)}
+.sum-meta .v{font:400 18px/1.3 var(--serif);color:var(--ink);margin-top:4px}
+.sum-table{width:100%;border-collapse:collapse;font:15px var(--sans)}
+.sum-table td{padding:9px 0;border-bottom:1px solid var(--line)}
+.sum-table td:last-child{text-align:right;white-space:nowrap}
+.sum-table .tot td{border-bottom:0;padding-top:14px;font-weight:500;font-size:17px;color:var(--accent)}
+.sum-dep{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:6px;font:15px var(--sans)}
+.sum-dep div{display:flex;justify-content:space-between;gap:16px}.sum-dep b{font-weight:500;color:var(--accent)}
+.terms{margin:40px 0 0;counter-reset:t}
+.terms h2{font-size:calc(30px*var(--hscale));margin:0 0 6px}
+.term{counter-increment:t;padding:18px 0;border-bottom:1px solid var(--line)}
+.term h3{font:400 calc(21px*var(--hscale)) var(--serif);margin:0 0 6px;color:var(--accent)}
+.term h3::before{content:counter(t) ". ";color:var(--soft)}
+.term p{margin:0 0 8px;font-size:16px;line-height:1.6}.term p:last-child{margin:0}
+.confirm{background:#FFF1C2;border-radius:3px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sign{margin-top:44px;background:var(--alt);padding:32px 30px}
+.sign h2{font-size:calc(30px*var(--hscale));margin:0 0 8px}
+.sign form{grid-template-columns:1fr 1fr}
+.sign .sig input{font:italic 26px var(--serif);height:60px}
+.sign .full{grid-column:1/-1}
+.sign .chk{align-items:flex-start;min-height:0;line-height:1.5}.sign .chk input{margin-top:3px;flex:none}
+.small{font-size:14px;color:var(--soft)}
+@media(max-width:640px){.sum-meta{grid-template-columns:1fr}.sign form{grid-template-columns:1fr}.summary,.sign{padding:24px 20px}}
+
+.ag-gate{text-align:center;padding:60px 0}
+.sign .btn[disabled]{opacity:.45;cursor:not-allowed}
+</style>
+<div class="ag-lace" aria-hidden="true"></div>
+<div class="ag">
+<div class="ag-gate" id="gate">
+<h1>Your bridal <em>agreement</em></h1>
+<p class="lede" style="margin:0 auto">Please use the personal link in your bridal proposal email to view and sign your agreement.</p>
+<p class="small">Questions? Email <a href="mailto:{{ site.email }}" style="color:inherit">{{ site.email }}</a></p>
+</div>
+<div id="agree" hidden>
+<p class="kicker">Reserve your date</p>
+<h1>Your bridal <em>agreement</em></h1>
+<p class="lede">Thank you for choosing Tonye Felix Beauty, <span data-f="first"></span>. Please read through your booking details and the agreement below. When you're happy, sign at the bottom and you'll see how to pay your deposit to secure your date.</p>
+<section class="summary" aria-labelledby="sum-h">
+<h2 id="sum-h">Your booking</h2>
+<div class="sum-meta">
+<p><span class="k">Bride</span><br><span class="v" data-f="name"></span></p>
+<p><span class="k">Wedding date</span><br><span class="v" data-f="date"></span></p>
+<p><span class="k">Getting ready at</span><br><span class="v" data-f="loc"></span></p>
+</div>
+<table class="sum-table" id="items"></table>
+<div class="sum-dep">
+<div><span>Deposit to reserve your date</span><b data-f="dep"></b></div>
+<div><span>Balance due on your wedding day</span><span data-f="bal"></span></div>
+</div>
+</section>
+<section class="terms" aria-labelledby="terms-h">
+<h2 id="terms-h">The agreement</h2>
+<p class="small">Between Tonye Felix Beauty (Sotonye Stephanie Oruambo, "the artist") and the bride named above ("you").</p>
+
+<div class="term"><h3>Services</h3>
+<p>The artist will provide the makeup services listed in "Your booking" on your wedding date, at your getting-ready location. Any changes to services must be agreed in writing (email or text is fine).</p></div>
+
+<div class="term"><h3>Deposit and reserving your date</h3>
+<p>Your date is reserved once this agreement is signed and your deposit is received. After you sign, you’ll be taken to a secure payment page to pay your deposit by card. The deposit is 30% of the bride's services plus $20 for each bridesmaid or mom. Deposits are non-refundable and go toward your total.</p>
+<p>Until the deposit is received, your date is not held and may be offered to another client.</p></div>
+
+<div class="term"><h3>Balance</h3>
+<p>The remaining balance is due on your wedding day, once all services have been completed. Full payment is not accepted before the wedding day. The balance can be paid by Interac e-Transfer to stephoruambo@gmail.com (preferred) or in cash.</p></div>
+
+<div class="term"><h3>Travel</h3>
+<p>Travel within Edmonton is included. For locations outside Edmonton, a travel fee will be calculated and confirmed with you in writing before the wedding day, and added to your balance.</p></div>
+
+<div class="term"><h3>Changes to your bridal party</h3>
+<p>Bridesmaids or moms can be added later, subject to the artist’s availability, at $130 each plus a $20 deposit per person. If someone is removed from the booking, their $20 deposit is non-refundable.</p></div>
+
+<div class="term"><h3>Cancellation and rescheduling</h3>
+<p>If you cancel, your deposit is non-refundable. If you need to move your wedding date, your booking and deposit can be moved to your new date, as many times as needed, subject to the artist’s availability on that date.</p>
+<p>In the unlikely event the artist cannot attend because of an emergency, she will do her best to arrange a suitable replacement artist, or refund all payments made.</p></div>
+
+<div class="term"><h3>Timing on the day</h3>
+<p>The artist will plan a schedule with you so everyone is ready by your ready-by time. Please make sure the bride and everyone in the party are ready at their start times with a completely clean face: no makeup, skincare, sunscreen or any other products. If the day runs late for reasons outside the artist's control, services may be shortened, and any extra time beyond the agreed schedule is charged at $40 per 30 minutes.</p></div>
+
+<div class="term"><h3>Skin, allergies and hygiene</h3>
+<p>Please tell the artist about any allergies, skin conditions or sensitivities before your wedding day. A patch test can be arranged on request. The artist uses clean, sanitised tools and products for every client, but is not responsible for reactions to allergies or conditions that were not shared.</p></div>
+
+<div class="term"><h3>Children and pets</h3><p>For safety and hygiene, children and pets are not permitted near the artist’s workstation at any time during your appointment. Please arrange for them to be supervised elsewhere.</p><p>You are responsible for the cost of repairing or replacing any of the artist’s tools, products or equipment that are damaged by children or pets in your care.</p></div>
+
+<div class="term"><h3>Photos</h3>
+<p>With your permission, the artist may share photos of your makeup on Instagram and the Tonye Felix Beauty website. You can choose below. Your answer never affects your booking.</p></div>
+
+<div class="term"><h3>Signing</h3>
+<p>By typing your full name and ticking the box below, you agree to this agreement, and your typed name counts as your signature. You'll receive a copy by email.</p></div>
+</section>
+<section class="sign" aria-labelledby="sign-h" id="signbox">
+<h2 id="sign-h">Sign your <em>agreement</em></h2>
+<p class="small" style="margin:0 0 22px">Signing takes less than a minute.</p>
+<form name="bridal-agreement" method="POST" data-netlify="true" netlify-honeypot="company" id="agform">
+<input type="hidden" name="form-name" value="bridal-agreement">
+<label class="hp">Company <input name="company" tabindex="-1" autocomplete="off"></label>
+<input type="hidden" name="bride" id="h-bride"><input type="hidden" name="wedding-date" id="h-date"><input type="hidden" name="location" id="h-loc">
+<input type="hidden" name="booking" id="h-booking"><input type="hidden" name="total" id="h-total"><input type="hidden" name="deposit" id="h-dep"><input type="hidden" name="balance" id="h-bal"><input type="hidden" name="signed-at" id="h-when">
+<label class="full sig">Type your full name to sign <input name="signature" id="a-sig" required autocomplete="name" placeholder="Your full name"></label>
+<label>Email <input type="email" name="email" id="a-email" required autocomplete="email"></label>
+<label>Phone <input type="tel" name="phone" id="a-phone" required autocomplete="tel"></label>
+<label class="chk full"><input type="checkbox" name="photos" value="Yes"> Yes, Tonye Felix Beauty may share photos of my bridal makeup.</label>
+<label class="chk full"><input type="checkbox" name="agree" id="a-agree" value="Agreed" required> I have read and agree to this bridal agreement.</label>
+<p class="full small" style="margin:0">Signed on <span id="today"></span></p>
+<div class="full"><button class="btn" type="submit" id="a-btn" disabled>Sign agreement</button></div>
+<p class="full small" id="a-msg" role="status" style="margin:0"></p>
+</form>
+</section>
+<section class="sign" id="done" hidden tabindex="-1" aria-labelledby="ty-h">
+<p class="kicker">Agreement signed</p>
+<h2 id="ty-h">You&rsquo;re nearly booked, <em data-f="first"></em></h2>
+<p style="margin:0 0 18px">Thank you for signing. A copy of your signed agreement will be emailed to you. The last step is your deposit, which reserves <span data-f="date"></span> for you.</p>
+<div class="sum-dep" style="border-top:0;margin:0 0 22px;padding:0"><div><span>Deposit due now</span><b style="font-size:22px" data-f="dep"></b></div></div>
+{% if site.stripe_deposit_link %}<a class="btn" id="paybtn" href="{{ site.stripe_deposit_link }}" target="_blank" rel="noopener">Pay my deposit</a>
+<p class="small" style="margin:16px 0 0">You&rsquo;ll pay securely by card through Stripe. On the payment page, enter <b data-f="dep"></b> as the amount. Once your deposit arrives, you&rsquo;ll get a confirmation and everything you need to prepare.</p>
+{% else %}<p class="small" style="margin:0">I&rsquo;ll email you a secure link to pay your deposit shortly. Once your deposit arrives, you&rsquo;ll get a confirmation and everything you need to prepare.</p>{% endif %}
+</section>
+</div>
+</div>
+<script>
+(function(){
+  var p=null;try{var q=new URLSearchParams(location.search).get("p");if(q){q=q.replace(/-/g,"+").replace(/_/g,"/");while(q.length%4)q+="=";p=JSON.parse(decodeURIComponent(escape(atob(q))))}}catch(e){p=null}
+  if(!p||!p.n||!p.i)return;
+  var $=function(s){return document.querySelector(s)},m=function(x){return "$"+Number(x).toLocaleString("en-CA",{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})};
+  $("#gate").hidden=true;$("#agree").hidden=false;
+  var first=String(p.n).trim().split(/\s+/)[0];
+  var set=function(k,v){document.querySelectorAll('[data-f="'+k+'"]').forEach(function(e){e.textContent=v})};
+  set("first",first);set("name",p.n);set("date",p.d||"To be confirmed");set("loc",p.l||"To be confirmed");set("dep",m(p.dep));
+  set("bal",m(p.bal)+(p.t===null?" + travel":""));
+  var rows=[],lines=[];
+  (p.i||[]).forEach(function(r){rows.push([r[0],m(r[1])])});
+  if(p.b>0)rows.push(["Bridesmaid & mom makeup ("+p.b+" \u00d7 "+m(p.e)+")",m(p.b*p.e)]);
+  if((p.i||[]).length)rows.push(["Bridal touch-up kit","Included"]);
+  rows.push(["Travel to your location",p.t===null?"To be confirmed":(p.t?m(p.t):"Included")]);
+  var tb=$("#items");rows.forEach(function(r){var tr=document.createElement("tr");tr.innerHTML="<td></td><td></td>";tr.children[0].textContent=r[0];tr.children[1].textContent=r[1];tb.appendChild(tr);lines.push(r[0]+": "+r[1])});
+  var tr=document.createElement("tr");tr.className="tot";tr.innerHTML="<td></td><td></td>";tr.children[0].textContent="Total"+(p.t===null?" (plus travel)":"");tr.children[1].textContent=m(p.tot);tb.appendChild(tr);
+  var now=new Date();$("#today").textContent=now.toLocaleDateString("en-CA",{year:"numeric",month:"long",day:"numeric"});
+  $("#h-bride").value=p.n;$("#h-date").value=p.d||"";$("#h-loc").value=p.l||"";$("#h-booking").value=lines.join(" | ");
+  $("#h-total").value=m(p.tot)+(p.t===null?" plus travel":"");$("#h-dep").value=m(p.dep);$("#h-bal").value=m(p.bal);$("#h-when").value=now.toString();
+  if(p.m)$("#a-email").value=p.m;
+  var f=$("#agform"),btn=$("#a-btn"),sig=$("#a-sig"),ag=$("#a-agree");
+  var check=function(){btn.disabled=!(sig.value.trim().length>2&&ag.checked)};sig.addEventListener("input",check);ag.addEventListener("change",check);check();
+  f.addEventListener("submit",function(ev){ev.preventDefault();if(btn.disabled||!f.reportValidity())return;btn.disabled=true;btn.textContent="Signing\u2026";
+    fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()})
+    .then(function(r){if(!r.ok)throw 0;$("#signbox").hidden=true;var d=$("#done");d.hidden=false;d.scrollIntoView({behavior:"smooth",block:"start"});d.focus({preventScroll:true})})
+    .catch(function(){btn.textContent="Sign agreement";check();$("#a-msg").textContent="Sorry, something went wrong and your agreement wasn\u2019t sent. Please try again, or email {{ site.email }}."})});
+})();
+</script>

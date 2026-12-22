@@ -63,5 +63,7 @@
         "text": "Sign your agreement and pay your deposit. Your date is reserved once it arrives."
       }
     ]
-  }
+  },
+  "stripe_deposit_link": "",
+  "ga_id": ""
 }

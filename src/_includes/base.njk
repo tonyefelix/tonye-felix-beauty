@@ -11,6 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ pg.title }}</title>
 <meta name="description" content="{{ pg.description }}">
+{% if minimal %}<meta name="robots" content="noindex, nofollow">{% endif %}
 {%- set pageUrl = site.url + "/" + ("" if page.outputPath.split('/').pop() == "index.html" else page.outputPath.split('/').pop()) -%}
 <link rel="canonical" href="{{ pageUrl }}">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -55,22 +56,25 @@
 }
 </style>
 <link rel="stylesheet" href="css/style.css">
+{% if site.ga_id %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_id }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","{{ site.ga_id }}");</script>{% endif %}
 <script>try{var t=localStorage.getItem("tfb-theme")||document.documentElement.dataset.siteDefault;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html" aria-label="{{ site.name }} home"><span class="logo-mark" style="--logo:url(/{{ site.logo_image | img }})" aria-hidden="true"></span></a>
-<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+{% if not minimal %}<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav" aria-label="Main">
 {%- for n in site.nav %}<a href="{{ n.link | link(site) }}"{% if n.link == page.outputPath.split('/').pop() %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor -%}
 {% if s.show_theme_switch %}<div class="theme" role="group" aria-label="Colour theme"><button data-t="light" aria-pressed="false">Light</button><button data-t="dark" aria-pressed="false">Dark</button><button data-t="auto" aria-pressed="false">Auto</button></div>{% endif %}
 <a class="btn" href="{{ site.header_button.link | link(site) }}">{{ site.header_button.label }}</a>
-</nav>
+</nav>{% endif %}
 </div></header>
 <main>
 {% for sec in pg.sections %}{% if sec.show !== false %}{{ render(sec, site, services, classes, reviews, faq, icons) }}{% endif %}{% endfor %}
+{{ content | safe }}
 </main>
-{% if site.newsletter.show %}
+{% if site.newsletter.show and not minimal %}
 <section class="news" aria-labelledby="nl"><div class="wrap">
 <div><h2 id="nl">{{ site.newsletter.heading | md | safe }}</h2><p>{{ site.newsletter.text | md | safe }}</p></div>
 <form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="company" class="nform">

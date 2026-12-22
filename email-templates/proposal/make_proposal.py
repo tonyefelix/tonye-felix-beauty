@@ -87,7 +87,7 @@ def values(fields, received):
         "bride_name": (fields.get("name") or "").strip() or "Beautiful bride",
         "wedding_date": nice_date(fields.get("wedding date") or ""),
         "location": loc or "To be confirmed",
-        "bride_items": items, "bridal_price": 0, "bridesmaids": party, "bridesmaid_price": PARTY_EACH,
+        "bride_email": (fields.get("email") or "").strip(), "bride_items": items, "bridal_price": 0, "bridesmaids": party, "bridesmaid_price": PARTY_EACH,
         "travel_fee": travel, "travel_note": note,
         "valid_until": f"{valid:%B} {valid.day}, {valid.year}",
     })
