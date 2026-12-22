@@ -64,7 +64,7 @@ def build(v, src):
              ("i-bag.png", "Your own touch-up kit", "A bridal touch-up kit is included to help you stay fresh through photos, dinner and dancing.")]
     feat_cells = "".join(
         f'<td width="25%" valign="top" align="center" style="padding:6px 8px;{"border-left:1px solid " + LINE + ";" if i else ""}">'
-        f'<img src="{img(ic)}" width="24" alt="" style="display:block;margin:0 auto 10px;border:0;">'
+        f'<img src="{img(ic)}" width="24" height="24" alt="" style="display:block;margin:0 auto 10px;border:0;">'
         f'<p style="margin:0 0 8px;font-family:{SANS};font-size:14px;line-height:19px;font-weight:600;color:{INK};">{ti}</p>'
         f'<p style="margin:0;font-family:{SANS};font-size:13px;line-height:19px;color:{SOFT};">{tx}</p></td>'
         for i, (ic, ti, tx) in enumerate(feats))
@@ -173,6 +173,6 @@ if __name__ == "__main__":
     v = dict(SAMPLE)
     if len(sys.argv) > 1:
         v.update(json.load(open(sys.argv[1])))
-    open("proposal-preview.html", "w").write(build(v, lambda n: "img/" + n))
+    open("proposal-preview.html", "w").write(build(v, lambda n: "img1x/" + n))
     open("proposal-email.html", "w").write(build(v, lambda n: f"cid:att{IMAGES.index(n)}"))
     print("ok")
