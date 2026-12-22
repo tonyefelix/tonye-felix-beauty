@@ -60,19 +60,19 @@ def build(v, src):
 
     feats = [("i-calendar.png", "A look planned with you", "Your consultation helps us choose a style that complements your outfit, headpiece and inspiration."),
              ("i-shield.png", "No surprises on the day", "Your trial look and product choices are noted, so your wedding-day makeup feels familiar."),
-             ("i-car.png", "Makeup that comes to you", "On-location service at your getting-ready location, with early starts available."),
+             ("i-car.png", "Makeup that comes to you", "On-location service with early starts available. Travel within Edmonton is included; outside the city, a travel fee may apply."),
              ("i-bag.png", "Your own touch-up kit", "A bridal touch-up kit is included to help you stay fresh through photos, dinner and dancing.")]
     feat_cells = "".join(
-        f'<div style="display:inline-block;width:100%;max-width:270px;vertical-align:top;text-align:center;">'
-        f'<div style="padding:14px 16px;"><img src="{img(ic)}" width="24" height="24" alt="" style="display:block;margin:0 auto 10px;border:0;">'
-        f'<p style="margin:0 0 6px;font-family:{SANS};font-size:15px;line-height:20px;font-weight:600;color:{INK};">{ti}</p>'
-        f'<p style="margin:0;font-family:{SANS};font-size:14px;line-height:20px;color:{SOFT};">{tx}</p></div></div>'
-        for (ic, ti, tx) in feats)
+        f'<td width="25%" valign="top" align="center" style="padding:6px 8px;{"border-left:1px solid " + LINE + ";" if i else ""}">'
+        f'<img src="{img(ic)}" width="24" height="24" alt="" style="display:block;margin:0 auto 10px;border:0;">'
+        f'<p style="margin:0 0 8px;font-family:{SANS};font-size:14px;line-height:19px;font-weight:600;color:{INK};">{ti}</p>'
+        f'<p style="margin:0;font-family:{SANS};font-size:13px;line-height:19px;color:{SOFT};">{tx}</p></td>'
+        for i, (ic, ti, tx) in enumerate(feats))
     reviews = "".join(
-        f'<div style="display:inline-block;width:100%;max-width:272px;vertical-align:top;"><div style="margin:6px;background:{CREAM};border-radius:12px;padding:20px 20px 18px;text-align:center;">'
+        f'<td width="50%" valign="top" style="padding:0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{CREAM};border-radius:12px;"><tr><td align="center" style="padding:20px 16px 18px;">'
         f'<p style="margin:0 0 6px;font-family:{SERIF};font-size:30px;line-height:20px;color:#C9AE8A;">&ldquo;</p>'
         f'<p style="margin:0 0 10px;font-family:{SERIF};font-style:italic;font-size:16px;line-height:24px;color:{INK};">{e(r["text"])}</p>'
-        f'<p style="margin:0;font-family:{SANS};font-size:13px;color:{SOFT};">&mdash; {e(r["name"])}</p></div></div>'
+        f'<p style="margin:0;font-family:{SANS};font-size:13px;color:{SOFT};">&mdash; {e(r["name"])}</p></td></tr></table></td>'
         for r in v["reviews"][:2])
     steps = [("Tell us you\u2019re in", "Reply to this proposal by email or Instagram DM, with any changes you\u2019d like."),
              ("Sign your bridal agreement", "It sets out times, services and payments."),
@@ -123,7 +123,7 @@ body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicub
 <!-- Experience -->
 {heading('Your', 'experience')}
 <tr><td class="px" style="padding:0 24px;"><img src="{img('exp-strip.jpg')}" width="552" alt="Three Tonye Felix Beauty clients: a smiling bride in her robe, two wedding guests in soft glam, and a bride in blue lace" style="display:block;width:100%;height:auto;border:0;"></td></tr>
-<tr><td align="center" style="padding:16px 12px 0;font-size:0;">{feat_cells}</td></tr>
+<tr><td style="padding:22px 14px 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>{feat_cells}</tr></table></td></tr>
 
 <!-- Investment -->
 {heading('Your', 'investment')}
@@ -154,7 +154,7 @@ body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicub
 
 <!-- Reviews -->
 {heading('Kind', 'words')}
-<tr><td align="center" style="padding:0 18px;font-size:0;">{reviews}</td></tr>
+<tr><td style="padding:0 18px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>{reviews}</tr></table></td></tr>
 
 <!-- Steps -->
 {heading('How to say', 'yes')}
