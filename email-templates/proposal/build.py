@@ -102,8 +102,8 @@ body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicub
 <table role="presentation" class="wrap" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:{IVORY};">
 
 <!-- Hero -->
-<tr><td style="font-size:0;line-height:0;"><img src="{img('hero-split.jpg')}" width="600" alt="tonye felix beauty — Your bridal beauty proposal. Soft, timeless glam, made to last from your first look to your last dance." style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>
-<tr><td style="font-size:0;line-height:0;"><img src="{img('lace-down.png')}" width="600" alt="" style="display:block;width:100%;height:auto;border:0;"></td></tr>
+<tr><td style="font-size:0;line-height:0;"><img src="{img('hero-split.jpg')}" alt="tonye felix beauty — Your bridal beauty proposal. Soft, timeless glam, made to last from your first look to your last dance." style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>
+<tr><td style="font-size:0;line-height:0;"><img src="{img('lace-down.png')}" alt="" style="display:block;width:100%;height:auto;border:0;"></td></tr>
 <tr><td style="padding:14px 18px 4px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="33%" valign="top" align="center" style="padding:0 6px;"><p style="margin:0 0 4px;{label}">Prepared for</p><p style="margin:0;font-family:{SERIF};font-size:18px;line-height:22px;color:{INK};">{e(v['bride_name'])}</p></td><td width="33%" valign="top" align="center" style="padding:0 6px;"><p style="margin:0 0 4px;{label}">Wedding date</p><p style="margin:0;font-family:{SANS};font-size:15px;line-height:22px;color:{INK};">{e(v['wedding_date'])}</p></td><td width="33%" valign="top" align="center" style="padding:0 6px;"><p style="margin:0 0 4px;{label}">Getting ready at</p><p style="margin:0;font-family:{SANS};font-size:15px;line-height:22px;color:{INK};">{e(v['location'])}</p></td></tr></table>
  <div style="width:48px;border-top:1px solid #C9AE8A;margin:24px auto 0;font-size:0;line-height:0;">&nbsp;</div></td></tr>
 
@@ -115,7 +115,7 @@ body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicub
 
 <!-- Experience -->
 {heading('Your', 'experience')}
-<tr><td class="px" style="padding:0 24px;"><img src="{img('exp-strip.jpg')}" width="552" alt="Three Tonye Felix Beauty clients: a smiling bride in her robe, two wedding guests in soft glam, and a bride in blue lace" style="display:block;width:100%;height:auto;border:0;"></td></tr>
+<tr><td class="px" style="padding:0 24px;"><img src="{img('exp-strip.jpg')}" alt="Three Tonye Felix Beauty clients: a smiling bride in her robe, two wedding guests in soft glam, and a bride in blue lace" style="display:block;width:100%;height:auto;border:0;"></td></tr>
 <tr><td style="padding:22px 14px 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>{feat_cells}</tr></table></td></tr>
 
 <!-- Investment -->
@@ -133,7 +133,7 @@ body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicub
 </td></tr>
 
 <!-- Deposit -->
-<tr><td class="px" style="padding:34px 24px 0;font-size:0;line-height:0;"><img src="{img('lace-up.png')}" width="552" alt="" style="display:block;width:100%;height:auto;border:0;"></td></tr>
+<tr><td class="px" style="padding:34px 24px 0;font-size:0;line-height:0;"><img src="{img('lace-up.png')}" alt="" style="display:block;width:100%;height:auto;border:0;"></td></tr>
 <tr><td class="px" style="padding:0 24px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BLUSH};"><tr><td class="px" style="padding:18px 64px 22px;">
  <h2 style="{h2}text-align:center;margin-bottom:14px;">To reserve your date</h2>
  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:{SANS};font-size:15px;color:{INK};">
@@ -157,7 +157,7 @@ body{{margin:0;padding:0;background:#F3ECE6;}} img{{-ms-interpolation-mode:bicub
 </td></tr>
 
 <!-- Footer -->
-<tr><td style="padding:24px 0 0;font-size:0;line-height:0;"><img src="{img('lace-up.png')}" width="600" alt="" style="display:block;width:100%;height:auto;border:0;"></td></tr>
+<tr><td style="padding:24px 0 0;font-size:0;line-height:0;"><img src="{img('lace-up.png')}" alt="" style="display:block;width:100%;height:auto;border:0;"></td></tr>
 <tr><td align="center" style="background:#F8EFE9;padding:14px 24px 30px;">
  <p style="margin:0 0 10px;font-family:{SERIF};font-style:italic;font-size:26px;color:{BROWN};">Tonye Felix Beauty</p>
  <p style="margin:0;font-family:{SANS};font-size:14px;line-height:24px;color:{INK};">
