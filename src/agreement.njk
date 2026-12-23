@@ -127,7 +127,8 @@ eleventyExcludeFromCollections: true
 <p style="margin:0 0 18px">Thank you for signing. A copy of your signed agreement will be emailed to you. The last step is your deposit, which reserves <span data-f="date"></span> for you.</p>
 <div class="sum-dep" style="border-top:0;margin:0 0 22px;padding:0"><div><span>Deposit due now</span><b style="font-size:22px" data-f="dep"></b></div></div>
 <div id="pay-card" hidden><a class="btn" id="paybtn" href="#" target="_blank" rel="noopener">Pay my deposit</a>
-<p class="small" style="margin:16px 0 0">You&rsquo;ll pay securely by card through Stripe. Choose <b>CAD</b> on the payment page.</p></div>
+<p class="small" style="margin:16px 0 0">You&rsquo;ll pay securely by card through Stripe. Choose <b>CAD</b> on the payment page.</p>
+<p class="small" id="pay-qty" hidden style="margin:8px 0 0">Because you&rsquo;ve booked both your white wedding and traditional makeup, please change the quantity (<b>Qty</b>) to <b>2</b> on the payment page.</p></div>
 <p class="small" id="pay-party" hidden style="margin:16px 0 0">Please send your bridal party deposit of <b data-f="pdep"></b> by Interac e-Transfer to <b>stephoruambo@gmail.com</b>, with your name and wedding date in the message.</p>
 <p class="small" id="pay-later" hidden style="margin:0">I&rsquo;ll email you a secure link to pay your deposit shortly.</p>
 <p class="small" style="margin:16px 0 0">Once your deposit arrives, you&rsquo;ll get a confirmation and everything you need to prepare.</p>
@@ -157,10 +158,12 @@ window.TFB_LINKS={{ site.stripe_links | dump | safe }};
   $("#h-total").value=m(p.tot)+(p.t===null?" plus travel":"");$("#h-dep").value=m(p.dep);$("#h-bal").value=m(p.bal);$("#h-when").value=now.toString();
   if(p.m)$("#a-email").value=p.m;
   var L=window.TFB_LINKS||{},labs=(p.i||[]).map(function(r){return r[0]}),bdep=(p.i||[]).reduce(function(s,r){return s+r[1]*0.3},0),pdep=(p.b||0)*20,link="";
-  if(labs.length===1&&labs[0]==="Bridal trial + wedding-day makeup")link=L.trial_bridal||"";
-  else if(labs.length===1&&labs[0]==="Bridal makeup")link=L.bridal||"";
+  var has=function(x){return labs.indexOf(x)>=0},qty=1;
+  if(labs.length===1&&has("Bridal trial + wedding-day makeup"))link=L.trial_bridal||"";
+  else if(labs.length===1&&(has("Bridal makeup")||has("Traditional wedding makeup")))link=L.bridal||"";
+  else if(labs.length===2&&has("Bridal makeup")&&has("Traditional wedding makeup")){link=L.bridal||"";qty=2}
   set("bdep",m(bdep));set("pdep",m(pdep));
-  if(link){$("#paybtn").href=link+(p.m?(link.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(p.m):"");$("#paybtn").textContent="Pay my "+m(bdep)+" deposit";$("#pay-card").hidden=false;if(pdep>0)$("#pay-party").hidden=false}
+  if(link){$("#paybtn").href=link+(p.m?(link.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(p.m):"");$("#paybtn").textContent="Pay my "+m(bdep)+" deposit";if(qty>1)$("#pay-qty").hidden=false;$("#pay-card").hidden=false;if(pdep>0)$("#pay-party").hidden=false}
   else $("#pay-later").hidden=false;
   var f=$("#agform"),btn=$("#a-btn"),sig=$("#a-sig"),ag=$("#a-agree");
   var check=function(){btn.disabled=!(sig.value.trim().length>2&&ag.checked)};sig.addEventListener("input",check);ag.addEventListener("change",check);check();
