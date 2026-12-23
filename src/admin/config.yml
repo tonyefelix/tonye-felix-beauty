@@ -214,6 +214,7 @@
      "file": "src/_data/site.json",
      "fields": [
       {"label": "Website address (used by Google). Change to https://tonyefelixbeauty.ca once your domain is connected", "name": "url", "widget": "string"},
+{"label": "Stripe deposit links", "name": "stripe_links", "widget": "object", "fields": [{"label": "Trial + bridal makeup deposit link", "name": "trial_bridal", "widget": "string", "required": false}, {"label": "Bridal makeup only deposit link", "name": "bridal", "widget": "string", "required": false}]},
 {"label": "Stripe deposit link (the Pay my deposit button after a bride signs her agreement)", "name": "stripe_deposit_link", "widget": "string", "required": false},
 {"label": "Google Analytics ID (starts with G-)", "name": "ga_id", "widget": "string", "required": false},
 {"label": "Logo (PNG with a clear background; it is shown in your text colour so it works in light and dark mode)", "name": "logo_image", "widget": "image"},
